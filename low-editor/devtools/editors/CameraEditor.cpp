@@ -1,8 +1,8 @@
-#include "cameraEditor.h"
+#include "CameraEditor.h"
 
 #include <imgui.h>
 
-#include "ecs/components/CameraComponent.h"
+#include "ecs/Components/CameraComponent.h"
 #include "scene/Scene.h"
 
 namespace LowEngine::Editors {

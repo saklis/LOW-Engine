@@ -9,7 +9,7 @@
 #include "devtools/controls/ImageTextButton.h"
 
 #include "scene/Scene.h"
-#include "ecs/components/SoundCueComponent.h"
+#include "ecs/Components/SoundCueComponent.h"
 
 namespace LowEngine::Editors {
 	void AddSoundCueComponent(Scene* scene, std::size_t entityId)

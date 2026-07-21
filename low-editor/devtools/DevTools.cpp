@@ -11,7 +11,7 @@
 #include "scene/Scene.h"
 #include "EditorConfig.h"
 #include "EngineConfig.h"
-#include "editors/cameraEditor.h"
+#include "editors/CameraEditor.h"
 #include "editors/SoundCueEditor.h"
 #include "editors/SoundEditor.h"
 #include "editors/SpriteEditor.h"

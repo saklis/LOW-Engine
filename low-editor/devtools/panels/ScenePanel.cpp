@@ -3,7 +3,7 @@
 #include <imgui.h>
 
 #include "devtools/Action.h"
-#include "ecs/components/CameraComponent.h"
+#include "ecs/Components/CameraComponent.h"
 #include "Game.h"
 #include "scene/Scene.h"
 #include "EngineConfig.h"

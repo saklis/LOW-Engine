@@ -354,7 +354,7 @@ namespace LowEngine {
          * @param soundAlias The alias of the sound.
          * @return The unique ID of the requested sound.
 		 */
-		static rsize_t GetSoundId(const std::string& soundAlias);
+		static std::size_t GetSoundId(const std::string& soundAlias);
 
         /**
          * @brief Retrieve a sound alias for provided ID.

@@ -345,7 +345,7 @@ namespace LowEngine {
         return GetSound(GetInstance()->_soundAliases[alias]);
     }
 
-    rsize_t Assets::GetSoundId(const std::string& soundAlias) {
+    std::size_t Assets::GetSoundId(const std::string& soundAlias) {
 		return GetInstance()->_soundAliases[soundAlias];
     }
 

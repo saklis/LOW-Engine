@@ -4,7 +4,7 @@
 
 #include "devtools/DevTools.h"
 #include "devtools/controls/TexturePicker.h"
-#include "ecs/components/AnimatedSpriteComponent.h"
+#include "ecs/Components/AnimatedSpriteComponent.h"
 #include "scene/Scene.h"
 
 namespace LowEngine::Editors {

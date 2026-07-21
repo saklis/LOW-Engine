@@ -3,7 +3,7 @@
 #include <imgui.h>
 
 #include "scene/Scene.h"
-#include "ecs/components/ColliderComponent.h"
+#include "ecs/Components/ColliderComponent.h"
 
 namespace LowEngine::Editors {
 	void AddColliderComponent(Scene* scene, std::size_t entityId) {

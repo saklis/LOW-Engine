@@ -3,7 +3,7 @@
 #include <imgui.h>
 
 #include "scene/Scene.h"
-#include "ecs/components/TransformComponent.h"
+#include "ecs/Components/TransformComponent.h"
 
 namespace LowEngine::Editors {
 	void AddTransformComponent(Scene* scene, std::size_t entityId) {
