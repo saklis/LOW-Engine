@@ -12,7 +12,7 @@
 #include "assets/animation/SpriteSheet.h"
 #include "assets/particles/Emitter.h"
 #include "devtools/Assets.h"
-#include "ecs/Components/ParticleComponent.h"
+#include "ecs/components/ParticleComponent.h"
 #include "log/Log.h"
 
 namespace LowEngine::Panels {

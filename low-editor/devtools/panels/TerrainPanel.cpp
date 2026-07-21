@@ -8,7 +8,7 @@
 #include "devtools/Action.h"
 #include "devtools/controls/TexturePicker.h"
 #include "ecs/Entity.h"
-#include "ecs/Components/CameraComponent.h"
+#include "ecs/components/CameraComponent.h"
 #include "Game.h"
 #include "devtools/tools/TerrainBrushManager.h"
 #include "log/Log.h"

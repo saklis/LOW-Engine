@@ -4,7 +4,7 @@
 
 #include "../../log/Log.h"
 #include "ecs/IComponent.h"
-#include "ecs/Components/TransformComponent.h"
+#include "ecs/components/TransformComponent.h"
 #include "graphics/Sprite.h"
 #include "assets/Assets.h"
 

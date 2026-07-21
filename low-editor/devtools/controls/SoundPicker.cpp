@@ -3,7 +3,7 @@
 #include <functional>
 #include <imgui.h>
 
-#include "ecs/Components/SoundComponent.h"
+#include "ecs/components/SoundComponent.h"
 
 #include "ImageTextButton.h"
 #include "devtools/Assets.h"

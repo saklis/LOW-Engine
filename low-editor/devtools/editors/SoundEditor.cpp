@@ -4,7 +4,7 @@
 
 #include "devtools/controls/SoundPicker.h"
 #include "scene/Scene.h"
-#include "ecs/Components/SoundComponent.h"
+#include "ecs/components/SoundComponent.h"
 
 namespace LowEngine::Editors {
 

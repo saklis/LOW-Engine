@@ -3,8 +3,8 @@
 #include <functional>
 #include <imgui.h>
 
-#include "ecs/Components/AnimatedSpriteComponent.h"
-#include "ecs/Components/SpriteComponent.h"
+#include "ecs/components/AnimatedSpriteComponent.h"
+#include "ecs/components/SpriteComponent.h"
 
 namespace LowEngine::Controls {
     static void TexturePickerPopupImpl(const char *popup_str_id, std::size_t currentTextureId, bool requireSpriteSheet,

@@ -4,7 +4,7 @@
 
 #include "EngineConfig.h"
 #include "ecs/IComponent.h"
-#include "ecs/Components/TransformComponent.h"
+#include "ecs/components/TransformComponent.h"
 #include "graphics/Sprite.h"
 
 namespace LowEngine::ECS {

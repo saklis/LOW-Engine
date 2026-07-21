@@ -3,7 +3,7 @@
 #include <imgui.h>
 
 #include "devtools/controls/TexturePicker.h"
-#include "ecs/Components/SpriteComponent.h"
+#include "ecs/components/SpriteComponent.h"
 #include "scene/Scene.h"
 
 namespace LowEngine::Editors {

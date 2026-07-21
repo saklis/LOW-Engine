@@ -1,6 +1,6 @@
 #include "Entity.h"
-#include "Components/TransformComponent.h"
-#include "Components/SpriteComponent.h"
+#include "components/TransformComponent.h"
+#include "components/SpriteComponent.h"
 #include "memory/Memory.h"
 
 namespace LowEngine::ECS {

@@ -1,4 +1,4 @@
-#include "ecs/Components/ColliderComponent.h"
+#include "ecs/components/ColliderComponent.h"
 
 #include "memory/Memory.h"
 
