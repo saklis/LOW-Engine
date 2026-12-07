@@ -5,9 +5,7 @@
 #include "SFML/System/Vector2.hpp"
 
 namespace LowEngine::Terrain {
-    std::string AnimatedTileState::GetClipName() {
-        return ClipNames[ClipIndex];
-    }
+    std::string AnimatedTileState::GetClipName() { return ClipNames[ClipIndex]; }
 
     void Layer::LoadTexture(size_t textureId) {
         TextureId = textureId;
@@ -21,9 +19,7 @@ namespace LowEngine::Terrain {
 
         auto& spriteSheet = Assets::GetSpriteSheet(TextureId);
 
-        for (size_t i = 0; i < spriteSheet.FrameCount.y; i++) {
-            Definition.CellDefinitions[i] = {};
-        }
+        for (size_t i = 0; i < spriteSheet.FrameCount.y; i++) { Definition.CellDefinitions[i] = {}; }
     }
 
     void Layer::SetSize(const sf::Vector2<size_t>& cellCount, const size_t& cellSize) {
@@ -57,7 +53,8 @@ namespace LowEngine::Terrain {
                     auto& animClip = Assets::GetSpriteSheet(TextureId).GetAnimationClip(animState.GetClipName());
                     sourceFrame.x = animClip.FirstFrameOrigin.x + animState.CurrentFrame * CellSize;
                     sourceFrame.y = sourceIndex * CellSize;
-                } else {
+                }
+                else {
                     sourceFrame.x = 0;
                     sourceFrame.y = sourceIndex * CellSize;
                 }
@@ -70,8 +67,13 @@ namespace LowEngine::Terrain {
                 // copy source to target pixel-by-pixel
                 for (size_t y = 0; y < CellSize; y++) {
                     for (size_t x = 0; x < CellSize; x++) {
-                        auto color = _sourceImage.getPixel({ static_cast<unsigned>(sourceFrame.x + x), static_cast<unsigned>(sourceFrame.y + y)});
-                        _image.setPixel({ static_cast<unsigned>(targetFrame.x + x), static_cast<unsigned>(targetFrame.y + y)}, color);
+                        auto color = _sourceImage.getPixel({
+                            static_cast<unsigned>(sourceFrame.x + x), static_cast<unsigned>(sourceFrame.y + y)
+                        });
+                        _image.setPixel({
+                                            static_cast<unsigned>(targetFrame.x + x),
+                                            static_cast<unsigned>(targetFrame.y + y)
+                                        }, color);
                     }
                 }
             }

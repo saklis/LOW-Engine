@@ -36,6 +36,7 @@ namespace LowEngine::Terrain::Navigation {
          * @param movementType Type of movement (walk, swim, fly).
          * @return A vector of NavigationCell representing the path from start to end (with NavGrid Space positions). Returns empty vector if path is not found.
          */
-        [[nodiscard]] std::vector<NavigationCell> FindPath(const sf::Vector2u& start, const sf::Vector2u& end, MovementType movementType);
+        [[nodiscard]] std::vector<NavigationCell> FindPath(const sf::Vector2u& start, const sf::Vector2u& end,
+                                                           MovementType movementType);
     };
 }

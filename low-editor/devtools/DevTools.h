@@ -12,7 +12,6 @@
 #include "tools/TerrainBrushManager.h"
 
 namespace LowEngine {
-
     class Game;
     class Scene;
 

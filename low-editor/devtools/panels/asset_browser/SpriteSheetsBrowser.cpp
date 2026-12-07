@@ -9,7 +9,6 @@
 #include "log/Log.h"
 
 namespace LowEngine::Panels {
-
     void DisplaySpriteSheetBrowser(Game& game, ImVec2 size) {
         static bool showSpriteSheetEditor = false;
         static std::string selectedSpriteSheetAlias = "";
@@ -86,7 +85,8 @@ namespace LowEngine::Panels {
                     std::vector<std::string> aliasesWithoutSpriteSheets;
                     std::ranges::copy_if(textureAliases, std::back_inserter(aliasesWithoutSpriteSheets),
                                          [&](const std::string& alias) {
-                                             return !Assets::HasSpriteSheet(alias) && alias != Config::DEFAULT_TEXTURE_ALIAS;
+                                             return !Assets::HasSpriteSheet(alias) && alias !=
+                                                 Config::DEFAULT_TEXTURE_ALIAS;
                                          });
                     if (ImGui::BeginCombo("##Select New Sprite Sheet", "Select new sprite sheet...")) {
                         for (const auto& alias : aliasesWithoutSpriteSheets) {
@@ -98,18 +98,16 @@ namespace LowEngine::Panels {
                         ImGui::EndCombo();
                     }
                     ImGui::EndChild();
-                } else {
+                }
+                else {
                     auto& texture = Assets::GetTexture(selectedSpriteSheetAlias);
                     auto textureSize = texture.getSize();
                     auto& spriteSheet = Assets::GetSpriteSheet(selectedSpriteSheetAlias);
 
                     float aspectRatio = static_cast<float>(textureSize.x) / static_cast<float>(textureSize.y);
                     ImVec2 previewSize;
-                    if (aspectRatio > 1.0f) {
-                        previewSize = ImVec2(maxPreviewSize.x, maxPreviewSize.y / aspectRatio);
-                    } else {
-                        previewSize = ImVec2(maxPreviewSize.x * aspectRatio, maxPreviewSize.y);
-                    }
+                    if (aspectRatio > 1.0f) { previewSize = ImVec2(maxPreviewSize.x, maxPreviewSize.y / aspectRatio); }
+                    else { previewSize = ImVec2(maxPreviewSize.x * aspectRatio, maxPreviewSize.y); }
 
                     ImGui::Image(texture.getNativeHandle(), previewSize);
 
@@ -169,5 +167,4 @@ namespace LowEngine::Panels {
             }
         }
     }
-
 }

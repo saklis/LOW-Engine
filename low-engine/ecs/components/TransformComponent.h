@@ -27,20 +27,16 @@ namespace LowEngine::ECS {
         sf::Vector2f Scale = sf::Vector2f(1.0f, 1.0f);
 
         explicit TransformComponent(Memory::Memory* memory)
-            : IComponent(memory) {
-        }
+            : IComponent(memory) {}
 
         TransformComponent(Memory::Memory* memory, TransformComponent const* other)
-            : IComponent(memory, other), Position(other->Position), Rotation(other->Rotation), Scale(other->Scale) {
-        }
+            : IComponent(memory, other), Position(other->Position), Rotation(other->Rotation), Scale(other->Scale) {}
 
         ~TransformComponent() override = default;
 
-        void Initialize() override {
-        }
+        void Initialize() override {}
 
-        void Update(float deltaTime) override {
-        }
+        void Update(float deltaTime) override {}
 
         nlohmann::ordered_json SerializeToJSON() override;
 

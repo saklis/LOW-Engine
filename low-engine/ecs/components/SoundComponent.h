@@ -11,12 +11,10 @@ namespace LowEngine::ECS {
     class SoundComponent : public IComponent<SoundComponent> {
     public:
         explicit SoundComponent(Memory::Memory* memory)
-            : IComponent(memory), Sound(Assets::GetDefaultSound()) {
-        }
+            : IComponent(memory), Sound(Assets::GetDefaultSound()) {}
 
         SoundComponent(Memory::Memory* memory, SoundComponent const* other)
-            : IComponent(memory, other), Sound(other->Sound) {
-        }
+            : IComponent(memory, other), Sound(other->Sound) {}
 
         ~SoundComponent() override = default;
 
@@ -38,14 +36,12 @@ namespace LowEngine::ECS {
          */
         void Play();
 
-        void Initialize() override {
-        }
+        void Initialize() override {}
 
-        void Update(float deltaTime) override {
-        }
+        void Update(float deltaTime) override {}
 
         nlohmann::ordered_json SerializeToJSON() override;
-		bool DeserializeFromJSON(const nlohmann::ordered_json& jsonData) override;
+        bool DeserializeFromJSON(const nlohmann::ordered_json& jsonData) override;
 
     protected:
     };

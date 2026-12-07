@@ -7,8 +7,8 @@
 #include "ecs/components/SpriteComponent.h"
 
 namespace LowEngine::Controls {
-    static void TexturePickerPopupImpl(const char *popup_str_id, std::size_t currentTextureId, bool requireSpriteSheet,
-                                       const std::function<void(std::size_t)> &onSelect) {
+    static void TexturePickerPopupImpl(const char* popup_str_id, std::size_t currentTextureId, bool requireSpriteSheet,
+                                       const std::function<void(std::size_t)>& onSelect) {
         if (ImGui::BeginPopupModal(popup_str_id, nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::Text("Select Texture");
             ImGui::Separator();
@@ -26,30 +26,26 @@ namespace LowEngine::Controls {
             bool showSpriteSheetError = false;
 
             auto aliases = Assets::GetTextureAliases();
-            for (auto &alias: aliases) {
-                if (filter[0] != '\0' && alias.find(filter) == std::string::npos)
-                    continue;
+            for (auto& alias : aliases) {
+                if (filter[0] != '\0' && alias.find(filter) == std::string::npos) continue;
 
                 std::size_t textureId = Assets::GetTextureId(alias);
 
                 ImGui::PushID(static_cast<int>(textureId));
 
                 bool selected = (textureId == currentTextureId);
-                if (selected)
-                    ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+                if (selected) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
 
-                auto &texture = Assets::GetTexture(textureId);
+                auto& texture = Assets::GetTexture(textureId);
                 if (ImGui::ImageButton("##tex", texture.getNativeHandle(), ImVec2(thumbSize, thumbSize))) {
-                    if (requireSpriteSheet && !Assets::HasSpriteSheet(textureId)) {
-                        showSpriteSheetError = true;
-                    } else {
+                    if (requireSpriteSheet && !Assets::HasSpriteSheet(textureId)) { showSpriteSheetError = true; }
+                    else {
                         onSelect(textureId);
                         ImGui::CloseCurrentPopup();
                     }
                 }
 
-                if (selected)
-                    ImGui::PopStyleColor();
+                if (selected) ImGui::PopStyleColor();
 
                 ImGui::Text("%s", alias.c_str());
 
@@ -62,24 +58,21 @@ namespace LowEngine::Controls {
 
             ImGui::EndChild();
 
-            if (showSpriteSheetError)
-                ImGui::OpenPopup("Error##NoSpriteSheet");
+            if (showSpriteSheetError) ImGui::OpenPopup("Error##NoSpriteSheet");
 
             if (ImGui::BeginPopupModal("Error##NoSpriteSheet", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
                 ImGui::TextUnformatted("Selected texture has no sprite sheet defined!");
-                if (ImGui::Button("OK"))
-                    ImGui::CloseCurrentPopup();
+                if (ImGui::Button("OK")) ImGui::CloseCurrentPopup();
                 ImGui::EndPopup();
             }
 
-            if (ImGui::Button("Cancel"))
-                ImGui::CloseCurrentPopup();
+            if (ImGui::Button("Cancel")) ImGui::CloseCurrentPopup();
 
             ImGui::EndPopup();
         }
     }
 
-    bool TexturePickerPopup(const char *popup_str_id, ECS::SpriteComponent *sc) {
+    bool TexturePickerPopup(const char* popup_str_id, ECS::SpriteComponent* sc) {
         bool textureSelected = false;
         TexturePickerPopupImpl(popup_str_id, sc->TextureId, false, [sc, &textureSelected](std::size_t id) {
             sc->SetTexture(id);
@@ -88,7 +81,7 @@ namespace LowEngine::Controls {
         return textureSelected;
     }
 
-    bool TexturePickerPopup(const char *popup_str_id, ECS::AnimatedSpriteComponent *asc) {
+    bool TexturePickerPopup(const char* popup_str_id, ECS::AnimatedSpriteComponent* asc) {
         bool textureSelected = false;
         TexturePickerPopupImpl(popup_str_id, asc->TextureId, true, [asc, &textureSelected](std::size_t id) {
             asc->SetTexture(id);
@@ -97,7 +90,7 @@ namespace LowEngine::Controls {
         return textureSelected;
     }
 
-    bool TexturePickerPopup(const char *popup_str_id, std::size_t &out_textureId) {
+    bool TexturePickerPopup(const char* popup_str_id, std::size_t& out_textureId) {
         bool textureSelected = false;
         TexturePickerPopupImpl(popup_str_id, out_textureId, true, [&out_textureId, &textureSelected](std::size_t id) {
             out_textureId = id;

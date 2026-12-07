@@ -23,7 +23,7 @@ namespace LowEngine::Utils {
      * Reference: https://www.boost.org/doc/libs/release/libs/container_hash/doc/html/hash.html#notes_hash_combine
      */
     struct Vector2iHash {
-        std::size_t operator () (const sf::Vector2i& i) const {
+        std::size_t operator ()(const sf::Vector2i& i) const {
             auto hx = std::hash<std::size_t>{}(i.x);
             auto hy = std::hash<std::size_t>{}(i.y);
             return hx ^ (hy + 0x9e3779b9 + (hx << 6) + (hx >> 2));

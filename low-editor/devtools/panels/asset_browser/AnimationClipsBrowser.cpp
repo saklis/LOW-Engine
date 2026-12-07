@@ -9,7 +9,6 @@
 #include "log/Log.h"
 
 namespace LowEngine::Panels {
-
     void DisplayAnimationClipsBrowser(Game& game, ImVec2 size) {
         static bool showAnimationClipEditor = false;
         static std::string selectedAnimationClipAlias = "";
@@ -111,17 +110,16 @@ namespace LowEngine::Panels {
                     }
                     std::ranges::sort(textureAliasesWithSpriteSheets);
 
-                    if (selectedSpriteSheetAlias.empty()) {
-                        ImGui::Dummy(maxSheetPreviewSize);
-                    } else {
+                    if (selectedSpriteSheetAlias.empty()) { ImGui::Dummy(maxSheetPreviewSize); }
+                    else {
                         auto& texture = Assets::GetTexture(selectedSpriteSheetAlias);
-                        float aspectRatio = static_cast<float>(texture.getSize().x) / static_cast<float>(texture.getSize().y);
+                        float aspectRatio = static_cast<float>(texture.getSize().x) / static_cast<float>(texture.
+                            getSize().y);
                         ImVec2 sheetPreviewSize;
                         if (aspectRatio > 1.0f) {
                             sheetPreviewSize = ImVec2(maxSheetPreviewSize.x, maxSheetPreviewSize.y / aspectRatio);
-                        } else {
-                            sheetPreviewSize = ImVec2(maxSheetPreviewSize.x * aspectRatio, maxSheetPreviewSize.y);
                         }
+                        else { sheetPreviewSize = ImVec2(maxSheetPreviewSize.x * aspectRatio, maxSheetPreviewSize.y); }
                         ImGui::Image(texture.getNativeHandle(), sheetPreviewSize);
                     }
 
@@ -147,7 +145,8 @@ namespace LowEngine::Panels {
                     ImGui::Text("Animation Clip Name:");
                     ImGui::SameLine();
                     static char newAnimationClipNameBuffer[255] = "";
-                    ImGui::InputText("##AnimationClipName", newAnimationClipNameBuffer, sizeof(newAnimationClipNameBuffer));
+                    ImGui::InputText("##AnimationClipName", newAnimationClipNameBuffer,
+                                     sizeof(newAnimationClipNameBuffer));
 
                     if (ImGui::Button("Create Animation Clip")) {
                         newAnimationClipError.clear();
@@ -159,15 +158,12 @@ namespace LowEngine::Panels {
                                     spriteSheet.AddAnimationClip(selectedAnimationClipAlias, 0, 1, 1.0f,
                                                                  sf::Vector2<size_t>(0, 0));
                                     _log->info("Animation clip '{}' created successfully", newAnimationClipNameBuffer);
-                                } else {
-                                    newAnimationClipError = "Animation clip with this name already exists";
                                 }
-                            } else {
-                                newAnimationClipError = "Animation clip name cannot be empty";
+                                else { newAnimationClipError = "Animation clip with this name already exists"; }
                             }
-                        } else {
-                            newAnimationClipError = "Select sprite sheet";
+                            else { newAnimationClipError = "Animation clip name cannot be empty"; }
                         }
+                        else { newAnimationClipError = "Select sprite sheet"; }
                     }
 
                     if (!newAnimationClipError.empty()) {
@@ -175,7 +171,8 @@ namespace LowEngine::Panels {
                     }
 
                     ImGui::EndChild();
-                } else {
+                }
+                else {
                     auto& spriteSheet = Assets::GetSpriteSheet(selectedSpriteSheetAlias);
                     auto& texture = Assets::GetTexture(spriteSheet.TextureId);
                     auto& animClip = spriteSheet.GetAnimationClip(selectedAnimationClipAlias);
@@ -184,14 +181,10 @@ namespace LowEngine::Panels {
                     if (animationPreviewTimer >= animClip.FrameDuration) {
                         currentAnimationFrame++;
                         animationPreviewTimer = 0.0f;
-                        if (currentAnimationFrame >= animClip.FrameCount) {
-                            currentAnimationFrame = 0;
-                        }
+                        if (currentAnimationFrame >= animClip.FrameCount) { currentAnimationFrame = 0; }
                     }
 
-                    if (currentAnimationFrame >= animClip.Frames.size()) {
-                        currentAnimationFrame = 0;
-                    }
+                    if (currentAnimationFrame >= animClip.Frames.size()) { currentAnimationFrame = 0; }
 
                     auto& currentFrame = animClip.Frames[currentAnimationFrame];
 
@@ -200,13 +193,13 @@ namespace LowEngine::Panels {
                     animationPreviewSprite.setOrigin(sf::Vector2f(static_cast<float>(spriteSheet.FrameSize.x) / 2.0f,
                                                                   static_cast<float>(spriteSheet.FrameSize.y) / 2.0f));
 
-                    float aspectRatio = static_cast<float>(texture.getSize().x) / static_cast<float>(texture.getSize().y);
+                    float aspectRatio = static_cast<float>(texture.getSize().x) / static_cast<float>(texture.getSize().
+                        y);
                     ImVec2 sheetPreviewSize;
                     if (aspectRatio > 1.0f) {
                         sheetPreviewSize = ImVec2(maxSheetPreviewSize.x, maxSheetPreviewSize.y / aspectRatio);
-                    } else {
-                        sheetPreviewSize = ImVec2(maxSheetPreviewSize.x * aspectRatio, maxSheetPreviewSize.y);
                     }
+                    else { sheetPreviewSize = ImVec2(maxSheetPreviewSize.x * aspectRatio, maxSheetPreviewSize.y); }
 
                     ImGui::Image(texture.getNativeHandle(), sheetPreviewSize);
 
@@ -231,14 +224,22 @@ namespace LowEngine::Panels {
 
                         for (size_t i = 0; i < animClip.FrameCount; ++i) {
                             auto frame = animClip.Frames[i];
-                            ImVec2 p1 = {imagePos.x + (frame.position.x / frame.size.x) * cellWidth,
-                                         imagePos.y + (frame.position.y / frame.size.y) * cellHeight};
-                            ImVec2 p2 = {imagePos.x + (frame.position.x / frame.size.x) * cellWidth,
-                                         imagePos.y + ((frame.position.y / frame.size.y) + 1) * cellHeight};
-                            ImVec2 p3 = {imagePos.x + ((frame.position.x / frame.size.x) + 1) * cellWidth,
-                                         imagePos.y + ((frame.position.y / frame.size.y) + 1) * cellHeight};
-                            ImVec2 p4 = {imagePos.x + ((frame.position.x / frame.size.x) + 1) * cellWidth,
-                                         imagePos.y + (frame.position.y / frame.size.y) * cellHeight};
+                            ImVec2 p1 = {
+                                imagePos.x + (frame.position.x / frame.size.x) * cellWidth,
+                                imagePos.y + (frame.position.y / frame.size.y) * cellHeight
+                            };
+                            ImVec2 p2 = {
+                                imagePos.x + (frame.position.x / frame.size.x) * cellWidth,
+                                imagePos.y + ((frame.position.y / frame.size.y) + 1) * cellHeight
+                            };
+                            ImVec2 p3 = {
+                                imagePos.x + ((frame.position.x / frame.size.x) + 1) * cellWidth,
+                                imagePos.y + ((frame.position.y / frame.size.y) + 1) * cellHeight
+                            };
+                            ImVec2 p4 = {
+                                imagePos.x + ((frame.position.x / frame.size.x) + 1) * cellWidth,
+                                imagePos.y + (frame.position.y / frame.size.y) * cellHeight
+                            };
                             drawList->AddLine(p1, p2, IM_COL32(255, 0, 0, 255), 1.0f);
                             drawList->AddLine(p2, p3, IM_COL32(255, 0, 0, 255), 1.0f);
                             drawList->AddLine(p3, p4, IM_COL32(255, 0, 0, 255), 1.0f);
@@ -272,7 +273,8 @@ namespace LowEngine::Panels {
                         animClip.RecalculateFrames(spriteSheet);
                     }
                     int clipFrameCount = static_cast<int>(animClip.FrameCount);
-                    int maxAllowedFrameCount = spriteSheet.FrameCount.x - (animClip.StartFrame % spriteSheet.FrameCount.x);
+                    int maxAllowedFrameCount = spriteSheet.FrameCount.x - (animClip.StartFrame % spriteSheet.FrameCount.
+                        x);
                     ImGui::Text("Frame Count:");
                     ImGui::SameLine();
                     ImGui::SetNextItemWidth(100.0f);
@@ -311,5 +313,4 @@ namespace LowEngine::Panels {
             }
         }
     }
-
 }

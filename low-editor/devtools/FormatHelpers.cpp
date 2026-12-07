@@ -1,5 +1,8 @@
 #include "FormatHelpers.h"
 
+#include <iomanip>
+#include <sstream>
+
 namespace LowEngine {
     std::string FormatHelpers::ToString(const sf::Time& time) {
         long totalSec = time.asSeconds();
@@ -10,11 +13,9 @@ namespace LowEngine {
 
         std::ostringstream oss;
         if (h > 0) {
-            oss << h << ':' << std::setw(2) << std::setfill('0') << m
-                    << ':' << std::setw(2) << std::setfill('0') << s;
-        } else {
-            oss << m << ':' << std::setw(2) << std::setfill('0') << s;
+            oss << h << ':' << std::setw(2) << std::setfill('0') << m << ':' << std::setw(2) << std::setfill('0') << s;
         }
+        else { oss << m << ':' << std::setw(2) << std::setfill('0') << s; }
         return oss.str();
     }
 }

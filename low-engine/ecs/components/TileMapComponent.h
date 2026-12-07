@@ -21,20 +21,17 @@ namespace LowEngine::ECS {
         int Layer = 0;
 
         explicit TileMapComponent(Memory::Memory* memory)
-            : IComponent(memory), _sprite(Assets::GetDefaultTexture()) {
-        }
+            : IComponent(memory), _sprite(Assets::GetDefaultTexture()) {}
 
         TileMapComponent(Memory::Memory* memory, TileMapComponent const* other)
             : IComponent(memory, other), _sprite(other->_sprite), _mapId(other->_mapId), Layer(other->Layer) {
-
             auto& map = Assets::GetTileMap(_mapId);
             Resize(map);
         }
 
         ~TileMapComponent() override = default;
 
-        void Initialize() override {
-        }
+        void Initialize() override {}
 
         void Update(float deltaTime) override;
 
@@ -49,7 +46,8 @@ namespace LowEngine::ECS {
          */
         void SetMapId(size_t mapId);
 
-        std::vector<sf::Vector2f> FindPath(sf::Vector2f start, sf::Vector2f end, Terrain::Navigation::MovementType movementType);
+        std::vector<sf::Vector2f> FindPath(sf::Vector2f start, sf::Vector2f end,
+                                           Terrain::Navigation::MovementType movementType);
 
     protected:
         size_t _mapId = -1;

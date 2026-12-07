@@ -14,15 +14,13 @@
 
 namespace LowEngine::ECS {
     sf::Vector2f ParticleComponent::ResolveSpawnOrigin() const {
-        if (_positionOverride.has_value())
-            return *_positionOverride + PositionOffset;
+        if (_positionOverride.has_value()) return *_positionOverride + PositionOffset;
         const auto* transform = _memory->GetComponent<TransformComponent>(EntityId);
         return transform->Position + PositionOffset;
     }
 
     void ParticleComponent::Update(float deltaTime) {
-        if (!_playing || EmitterId == Config::INVALID_ID)
-            return;
+        if (!_playing || EmitterId == Config::INVALID_ID) return;
 
         const auto& emitter = Assets::GetEmitter(EmitterId);
 
@@ -31,8 +29,8 @@ namespace LowEngine::ECS {
         if (emitter.Mode == Particles::Emitter::SpriteMode::AnimationClip) {
             if (Assets::HasSpriteSheet(emitter.TextureId)) {
                 auto& spriteSheet = Assets::GetSpriteSheet(emitter.TextureId);
-                if (spriteSheet.HasAnimationClip(emitter.AnimClipName))
-                    clip = &spriteSheet.GetAnimationClip(emitter.AnimClipName);
+                if (spriteSheet.HasAnimationClip(emitter.AnimClipName)) clip = &spriteSheet.GetAnimationClip(
+                    emitter.AnimClipName);
             }
         }
 
@@ -58,14 +56,11 @@ namespace LowEngine::ECS {
 
         // Stop if one-shot and all particles dead — guarded by _hasEmitted so
         // the condition doesn't fire on the first frame before emission begins
-        if (!emitter.Loop && _hasEmitted && _particles.empty() && _emissionAccumulator < 1.0f) {
-            _playing = false;
-        }
+        if (!emitter.Loop && _hasEmitted && _particles.empty() && _emissionAccumulator < 1.0f) { _playing = false; }
     }
 
     void ParticleComponent::DrawDirect(sf::RenderTarget& target) {
-        if (_particles.empty() || EmitterId == Config::INVALID_ID)
-            return;
+        if (_particles.empty() || EmitterId == Config::INVALID_ID) return;
 
         const auto& emitter = Assets::GetEmitter(EmitterId);
         const auto& texture = Assets::GetTexture(emitter.TextureId);
@@ -76,24 +71,24 @@ namespace LowEngine::ECS {
         sf::IntRect staticRect;
         const Animation::AnimationClip* drawClip = nullptr;
         switch (emitter.Mode) {
-            case Particles::Emitter::SpriteMode::SpriteSheetFrame: {
+        case Particles::Emitter::SpriteMode::SpriteSheetFrame:
+            {
                 auto& sheet = Assets::GetSpriteSheet(emitter.TextureId);
                 staticRect = sheet.GetTile(emitter.FrameIndex % sheet.FrameCount.x,
                                            emitter.FrameIndex / sheet.FrameCount.x);
                 break;
             }
-            case Particles::Emitter::SpriteMode::AnimationClip:
-                if (Assets::HasSpriteSheet(emitter.TextureId)) {
-                    auto& spriteSheet = Assets::GetSpriteSheet(emitter.TextureId);
-                    if (spriteSheet.HasAnimationClip(emitter.AnimClipName)) {
-                        drawClip = &spriteSheet.GetAnimationClip(emitter.AnimClipName);
-                    }
+        case Particles::Emitter::SpriteMode::AnimationClip:
+            if (Assets::HasSpriteSheet(emitter.TextureId)) {
+                auto& spriteSheet = Assets::GetSpriteSheet(emitter.TextureId);
+                if (spriteSheet.HasAnimationClip(emitter.AnimClipName)) {
+                    drawClip = &spriteSheet.GetAnimationClip(emitter.AnimClipName);
                 }
-                break;
-            case Particles::Emitter::SpriteMode::FullTexture:
-            default:
-                staticRect = sf::IntRect({0, 0}, static_cast<sf::Vector2i>(texture.getSize()));
-                break;
+            }
+            break;
+        case Particles::Emitter::SpriteMode::FullTexture: default:
+            staticRect = sf::IntRect({0, 0}, static_cast<sf::Vector2i>(texture.getSize()));
+            break;
         }
 
         for (std::size_t i = 0; i < _particles.size(); i++) {
@@ -106,9 +101,8 @@ namespace LowEngine::ECS {
                     _log->error("ParticleComponent: currentFrame {} out of bounds for clip '{}' ({} frames).",
                                 p.currentFrame, emitter.AnimClipName, drawClip->Frames.size());
                     rect = drawClip->Frames.empty() ? staticRect : drawClip->Frames.back();
-                } else {
-                    rect = drawClip->Frames[p.currentFrame];
                 }
+                else { rect = drawClip->Frames[p.currentFrame]; }
             }
 
             // Quad half-size in world space
@@ -121,10 +115,7 @@ namespace LowEngine::ECS {
             const float sinR = std::sin(rad);
 
             auto rotate = [&](float lx, float ly) -> sf::Vector2f {
-                return {
-                    p.Position.x + lx * cosR - ly * sinR,
-                    p.Position.y + lx * sinR + ly * cosR
-                };
+                return {p.Position.x + lx * cosR - ly * sinR, p.Position.y + lx * sinR + ly * cosR};
             };
 
             const sf::Vector2f tl = rotate(-hw, -hh);
@@ -165,8 +156,7 @@ namespace LowEngine::ECS {
     }
 
     bool ParticleComponent::DeserializeFromJSON(const nlohmann::ordered_json& jsonData) {
-        if (!IComponent::DeserializeFromJSON(jsonData))
-            return false;
+        if (!IComponent::DeserializeFromJSON(jsonData)) return false;
 
         if (jsonData.contains("EmitterAlias")) {
             const auto alias = jsonData["EmitterAlias"].get<std::string>();
@@ -175,7 +165,8 @@ namespace LowEngine::ECS {
                 return false;
             }
             EmitterId = Assets::GetEmitterId(alias);
-        } else {
+        }
+        else {
             _log->error("ParticleComponent deserialization failed: missing 'EmitterAlias' field.");
             return false;
         }
@@ -207,8 +198,7 @@ namespace LowEngine::ECS {
                 _totalSpawned++;
             }
         }
-        if (!_particles.empty())
-            _hasEmitted = true;
+        if (!_particles.empty()) _hasEmitted = true;
     }
 
     void ParticleComponent::Stop() {
@@ -262,8 +252,8 @@ namespace LowEngine::ECS {
         sf::Vector2f spawnPos = origin;
         if (emitter.SpawnRadius > 0.0f) {
             const float angle = std::uniform_real_distribution<float>(0.0f, 2.0f * std::numbers::pi_v<float>)(rng);
-            const float radius = std::sqrt(std::uniform_real_distribution<float>(0.0f, 1.0f)(rng))
-                                 * emitter.SpawnRadius;
+            const float radius = std::sqrt(std::uniform_real_distribution<float>(0.0f, 1.0f)(rng)) * emitter.
+                SpawnRadius;
             spawnPos.x += std::cos(angle) * radius;
             spawnPos.y += std::sin(angle) * radius;
         }
@@ -315,8 +305,7 @@ namespace LowEngine::ECS {
             particle.frameTimer += deltaTime;
             if (particle.frameTimer >= clip->FrameDuration) {
                 particle.frameTimer -= clip->FrameDuration;
-                if (clip->FrameCount > 0)
-                    particle.currentFrame = (particle.currentFrame + 1) % clip->FrameCount;
+                if (clip->FrameCount > 0) particle.currentFrame = (particle.currentFrame + 1) % clip->FrameCount;
             }
         }
     }

@@ -6,11 +6,11 @@
 #include "ecs/components/TransformComponent.h"
 
 namespace LowEngine::Editors {
-	void AddTransformComponent(Scene* scene, std::size_t entityId) {
+    void AddTransformComponent(Scene* scene, std::size_t entityId) {
         scene->AddComponent<ECS::TransformComponent>(entityId);
-	}
+    }
 
-	void DrawTransformEditor(Scene* scene, std::size_t entityId) {
+    void DrawTransformEditor(Scene* scene, std::size_t entityId) {
         auto tc = scene->GetComponent<ECS::TransformComponent>(entityId);
         if (tc == nullptr) return;
 
@@ -32,24 +32,20 @@ namespace LowEngine::Editors {
         if (opened) {
             ImGui::Text("Position:");
             ImGui::SameLine();
-            float position[2] = { tc->Position.x, tc->Position.y };
+            float position[2] = {tc->Position.x, tc->Position.y};
             if (ImGui::DragFloat2("##Position", position, 1.0f, 0, 0, "%.3f")) {
-                tc->Position = { position[0], position[1] };
+                tc->Position = {position[0], position[1]};
             }
 
             ImGui::Text("Rotation:");
             ImGui::SameLine();
             float rotation = tc->Rotation.asDegrees();
-            if (ImGui::DragFloat("##Rotation", &rotation, 1.0f, 0, 0, "%.3f")) {
-                tc->Rotation = sf::degrees(rotation);
-            }
+            if (ImGui::DragFloat("##Rotation", &rotation, 1.0f, 0, 0, "%.3f")) { tc->Rotation = sf::degrees(rotation); }
 
             ImGui::Text("Scale:");
             ImGui::SameLine();
-            float scale[2] = { tc->Scale.x, tc->Scale.y };
-            if (ImGui::DragFloat2("##Scale", scale, 0.1f, 0, 0, "%.3f")) {
-                tc->Scale = { scale[0], scale[1] };
-            }
+            float scale[2] = {tc->Scale.x, tc->Scale.y};
+            if (ImGui::DragFloat2("##Scale", scale, 0.1f, 0, 0, "%.3f")) { tc->Scale = {scale[0], scale[1]}; }
         }
-	}
+    }
 }

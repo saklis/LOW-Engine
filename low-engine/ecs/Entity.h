@@ -90,7 +90,7 @@ namespace LowEngine::ECS {
          * @brief Deserialize Entity from JSON representation.
 		 * @param jsonData JSON object representing this Entity.
          */
-		void DeserializeFromJSON(const nlohmann::ordered_json& jsonData) override;
+        void DeserializeFromJSON(const nlohmann::ordered_json& jsonData) override;
 
         /**
          * @brief Create a deep-copy of the Entity.

@@ -4,37 +4,35 @@
 
 #include "ecs/IComponent.h"
 
-namespace LowEngine::ECS
-{
-	class SoundCueComponent : public IComponent<SoundCueComponent>
-	{
-	public:
-		explicit SoundCueComponent(Memory::Memory* memory)
-			: IComponent(memory) {
-		}
-		SoundCueComponent(Memory::Memory* memory, SoundCueComponent const* other)
-			: IComponent(memory, other) {
-		}
-		~SoundCueComponent() override = default;
+namespace LowEngine::ECS {
+    class SoundCueComponent : public IComponent<SoundCueComponent> {
+    public:
+        explicit SoundCueComponent(Memory::Memory* memory)
+            : IComponent(memory) {}
 
-		void Initialize() override{}
-		void Update(float deltaTime) override {}
+        SoundCueComponent(Memory::Memory* memory, SoundCueComponent const* other)
+            : IComponent(memory, other) {}
 
-		nlohmann::ordered_json SerializeToJSON() override;
-		bool DeserializeFromJSON(const nlohmann::ordered_json& jsonData) override;
+        ~SoundCueComponent() override = default;
 
-		void Play(size_t soundId);
-		void Play(const std::string& soundAlias);
+        void Initialize() override {}
+        void Update(float deltaTime) override {}
 
-		void AddSound(size_t soundId);
-		void AddSound(const std::string& soundAlias);
+        nlohmann::ordered_json SerializeToJSON() override;
+        bool DeserializeFromJSON(const nlohmann::ordered_json& jsonData) override;
 
-		void RemoveSound(size_t soundId);
-		void RemoveSound(const std::string& soundAlias);
+        void Play(size_t soundId);
+        void Play(const std::string& soundAlias);
 
-		const std::unordered_map<std::size_t, std::unique_ptr<sf::Sound>>& GetSoundCues() const { return _soundCues; }
+        void AddSound(size_t soundId);
+        void AddSound(const std::string& soundAlias);
 
-	protected:
-		std::unordered_map<std::size_t, std::unique_ptr<sf::Sound>> _soundCues;
-	};
+        void RemoveSound(size_t soundId);
+        void RemoveSound(const std::string& soundAlias);
+
+        const std::unordered_map<std::size_t, std::unique_ptr<sf::Sound>>& GetSoundCues() const { return _soundCues; }
+
+    protected:
+        std::unordered_map<std::size_t, std::unique_ptr<sf::Sound>> _soundCues;
+    };
 }

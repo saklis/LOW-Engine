@@ -28,15 +28,12 @@ namespace LowEngine::Terrain {
          */
         std::vector<std::string> AnimationClipNames;
 
-		CellDefinition() = default;
+        CellDefinition() = default;
 
-        CellDefinition(bool isWalkable, bool isSwimmable, bool isFlyable, float moveCost, const std::vector<std::string>& animationClipNames)
-            : IsWalkable(isWalkable),
-              IsSwimmable(isSwimmable),
-              IsFlyable(isFlyable),
-              MoveCost(moveCost),
-              AnimationClipNames(animationClipNames) {
-        }
+        CellDefinition(bool isWalkable, bool isSwimmable, bool isFlyable, float moveCost,
+                       const std::vector<std::string>& animationClipNames)
+            : IsWalkable(isWalkable), IsSwimmable(isSwimmable), IsFlyable(isFlyable), MoveCost(moveCost),
+              AnimationClipNames(animationClipNames) {}
     };
 
     /**
@@ -64,7 +61,7 @@ namespace LowEngine::Terrain {
          *
          * Initializes the layer type to Empty and texture ID to 0.
 		 */
-		LayerDefinition() = default;
+        LayerDefinition() = default;
 
         /**
          * @brief Constructs a LayerToTextureMapping object with layer type, texture ID, and optional animation clip names.
@@ -73,10 +70,8 @@ namespace LowEngine::Terrain {
          * @param textureId The ID of the texture associated with this layer.
          * @param cellDefinitions Structure containing properties for particular cell, organized by cell's index.
          */
-        LayerDefinition(LayerType type, size_t textureId, std::unordered_map<size_t, CellDefinition> cellDefinitions = {})
-            : Type(type),
-              TextureId(textureId),
-              CellDefinitions(std::move(cellDefinitions)) {
-        }
+        LayerDefinition(LayerType type, size_t textureId,
+                        std::unordered_map<size_t, CellDefinition> cellDefinitions = {})
+            : Type(type), TextureId(textureId), CellDefinitions(std::move(cellDefinitions)) {}
     };
 }

@@ -12,13 +12,11 @@
 #include "ecs/components/SoundCueComponent.h"
 
 namespace LowEngine::Editors {
-	void AddSoundCueComponent(Scene* scene, std::size_t entityId)
-	{
-		scene->AddComponent<ECS::SoundCueComponent>(entityId);
-	}
+    void AddSoundCueComponent(Scene* scene, std::size_t entityId) {
+        scene->AddComponent<ECS::SoundCueComponent>(entityId);
+    }
 
-	void DrawSoundCueEditor(Scene* scene, std::size_t entityId)
-	{
+    void DrawSoundCueEditor(Scene* scene, std::size_t entityId) {
         auto scc = scene->GetComponent<ECS::SoundCueComponent>(entityId);
         if (scc == nullptr) return;
 
@@ -70,9 +68,8 @@ namespace LowEngine::Editors {
 
                     ImGui::TableSetColumnIndex(0);
                     ImGui::PushID(static_cast<int>(soundId));
-                    if (Controls::ImageTextButton("##playSoundCue", EditorAssets::PlayTexture()->getNativeHandle(), ImVec2(12.0f, 12.0f), "Play")) {
-                        scc->Play(soundId);
-                    }
+                    if (Controls::ImageTextButton("##playSoundCue", EditorAssets::PlayTexture()->getNativeHandle(),
+                                                  ImVec2(12.0f, 12.0f), "Play")) { scc->Play(soundId); }
                     ImGui::PopID();
 
                     ImGui::TableSetColumnIndex(1);
@@ -94,9 +91,7 @@ namespace LowEngine::Editors {
                 ImGui::EndTable();
             }
 
-            if (removeSound) {
-                scc->RemoveSound(removeSoundId);
-            }
+            if (removeSound) { scc->RemoveSound(removeSoundId); }
         }
-	}
+    }
 }

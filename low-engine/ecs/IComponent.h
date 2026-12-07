@@ -31,8 +31,7 @@ namespace LowEngine::ECS {
          */
         bool Active = false;
 
-        explicit IComponentBase(Memory::Memory* memory) : _memory(memory) {
-        };
+        explicit IComponentBase(Memory::Memory* memory) : _memory(memory) {};
 
         IComponentBase(Memory::Memory* memory, IComponentBase const* other) : _memory(memory) {
             EntityId = other->EntityId;
@@ -46,7 +45,7 @@ namespace LowEngine::ECS {
          * @param newMemory Pointer to Memory manager that should hold a copy of the component.
          * @param rawStorage Pointer to raw memory that a new instance should be placed in.
          */
-        virtual void CloneInto(Memory::Memory* newMemory, void*  rawStorage) const = 0;
+        virtual void CloneInto(Memory::Memory* newMemory, void* rawStorage) const = 0;
 
         virtual ~IComponentBase() = default;
 
@@ -61,19 +60,17 @@ namespace LowEngine::ECS {
          * @brief Update Component's state.
          * @param deltaTime Time that is passed since last update in seconds.
          */
-        virtual void Update(float deltaTime) {
-        };
-        
+        virtual void Update(float deltaTime) {};
+
         /**
          * @brief Update Component's state at a fixed time interval.
-         * 
+         *
          * Called at regular intervals independent of frame rate, useful for physics calculations
          * and other time-dependent operations that require consistent timing.
-         * 
+         *
          * @param fixedDeltaTime Fixed time step between updates in seconds.
          */
-        virtual void FixedUpdate(float fixedDeltaTime) {
-        };
+        virtual void FixedUpdate(float fixedDeltaTime) {};
 
         /**
          * @brief Adds all drawables for the current frame to the collection.
@@ -91,8 +88,6 @@ namespace LowEngine::ECS {
          */
         virtual void DrawDirect(sf::RenderTarget& target) {}
 
-
-
     protected:
         /**
          * @brief Pointer to Memory manager that is responsible for this instance of Component. Will also contain Entity.
@@ -102,22 +97,21 @@ namespace LowEngine::ECS {
 
     /**
      * @brief Base class for Components that depend on other Components.
-     * 
+     *
      * This template class allows Components to specify their dependencies on other Components.
      * Dependencies are used during Entity configuration to ensure all required Components are present.
      *
      * @tparam Derived The actual component type (CRTP pattern)
      * @tparam Dependencies Variadic template parameter pack listing all Component types that this Component depends on.
      */
-    template<typename Derived, typename... Dependencies>
+    template <typename Derived, typename... Dependencies>
     class IComponent : public IComponentBase {
     public:
         /**
          * @brief Construct a new Component instance.
          * @param memory Pointer to Memory manager that will be responsible for this Component.
          */
-        explicit IComponent(Memory::Memory* memory) : IComponentBase(memory) {
-        };
+        explicit IComponent(Memory::Memory* memory) : IComponentBase(memory) {};
 
         /**
          * @brief Construct a new Component as a copy of an existing one.
@@ -128,18 +122,16 @@ namespace LowEngine::ECS {
 
         /**
          * @brief Get a list of Component types that this Component depends on.
-         * 
+         *
          * This method returns a vector of type indices representing all Component types
          * that were specified as dependencies in the template parameters.
          * The dependencies are used during Entity configuration to ensure all required
          * Components are present before this Component can be added to an Entity.
-         * 
+         *
          * @return Reference to a static vector containing type indices of all dependencies.
          */
         static const std::vector<std::type_index>& GetDependencies() {
-            static std::vector<std::type_index> dependencies = {
-                std::type_index(typeid(Dependencies))...
-            };
+            static std::vector<std::type_index> dependencies = {std::type_index(typeid(Dependencies))...};
             return dependencies;
         };
 
@@ -158,7 +150,7 @@ namespace LowEngine::ECS {
          */
         virtual nlohmann::ordered_json SerializeToJSON() {
             nlohmann::ordered_json compJson;
-			compJson["Type"] = LowEngine::Utils::GetCleanTypeName<Derived>();
+            compJson["Type"] = LowEngine::Utils::GetCleanTypeName<Derived>();
             compJson["EntityId"] = EntityId;
             compJson["Active"] = Active;
             return compJson;
@@ -170,13 +162,8 @@ namespace LowEngine::ECS {
          */
         virtual bool DeserializeFromJSON(const nlohmann::ordered_json& jsonData) {
             // EntityId should not be changed during deserialization
-            if (jsonData.contains("Active")) {
-                Active = jsonData["Active"].get<bool>();
-            }
-            else
-            {
-				return false;
-            }
+            if (jsonData.contains("Active")) { Active = jsonData["Active"].get<bool>(); }
+            else { return false; }
 
             return true;
         };

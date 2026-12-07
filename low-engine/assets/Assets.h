@@ -66,9 +66,8 @@ namespace LowEngine {
          * @param frameCountY Number of frames in Y direction
          * @return Unique ID of loaded texture
          */
-        static size_t LoadTextureWithSpriteSheet(const std::string& path, size_t frameWidth,
-                                                 size_t frameHeight, size_t frameCountX,
-                                                 size_t frameCountY);
+        static size_t LoadTextureWithSpriteSheet(const std::string& path, size_t frameWidth, size_t frameHeight,
+                                                 size_t frameCountX, size_t frameCountY);
 
         /**
          * @brief Load texture from file with alias and create animation sheet for it.
@@ -80,9 +79,8 @@ namespace LowEngine {
          * @param frameCountY Number of frames in Y direction
          * @return Unique ID of loaded texture
          */
-        static size_t LoadTextureWithSpriteSheet(const std::string& alias, const std::string& path,
-                                                 size_t frameWidth, size_t frameHeight,
-                                                 size_t frameCountX, size_t frameCountY);
+        static size_t LoadTextureWithSpriteSheet(const std::string& alias, const std::string& path, size_t frameWidth,
+                                                 size_t frameHeight, size_t frameCountX, size_t frameCountY);
 
         /**
          * @brief Unload texture by its ID.
@@ -102,8 +100,7 @@ namespace LowEngine {
          * @param frameCountX Number of frames in X direction
          * @param frameCountY Number of frames in Y direction
          */
-        static void AddSpriteSheet(size_t textureId,
-                                   size_t frameCountX, size_t frameCountY);
+        static void AddSpriteSheet(size_t textureId, size_t frameCountX, size_t frameCountY);
 
         /**
          * @brief Add animation sheet for texture with alias
@@ -111,8 +108,7 @@ namespace LowEngine {
          * @param frameCountX Number of frames in X direction
          * @param frameCountY Number of frames in Y direction
          */
-        static void AddSpriteSheet(const std::string& textureAlias,
-                                   size_t frameCountX, size_t frameCountY);
+        static void AddSpriteSheet(const std::string& textureAlias, size_t frameCountX, size_t frameCountY);
 
         static void DeleteSpriteSheet(size_t textureId);
 
@@ -141,8 +137,8 @@ namespace LowEngine {
          * @param frameCount Number of frames in the animation
          * @param frameDuration Duration of a single frame in seconds
          */
-        static void AddAnimationClip(const std::string& name, const std::string& textureAlias,
-                                     size_t firstFrameIndex, size_t frameCount, float frameDuration);
+        static void AddAnimationClip(const std::string& name, const std::string& textureAlias, size_t firstFrameIndex,
+                                     size_t frameCount, float frameDuration);
 
         /**
          * @brief Load tile map from file.
@@ -179,7 +175,8 @@ namespace LowEngine {
          * @param definitions Vector for each layer to map texture and Animations Clips.
          * @return Map ID
          */
-        static size_t LoadTileMap(const std::string& alias, const std::string& path, const std::vector<Terrain::LayerDefinition>& definitions);
+        static size_t LoadTileMap(const std::string& alias, const std::string& path,
+                                  const std::vector<Terrain::LayerDefinition>& definitions);
 
         /**
          * @brief Retrieve a tile map by its ID.
@@ -354,7 +351,7 @@ namespace LowEngine {
          * @param soundAlias The alias of the sound.
          * @return The unique ID of the requested sound.
 		 */
-		static std::size_t GetSoundId(const std::string& soundAlias);
+        static std::size_t GetSoundId(const std::string& soundAlias);
 
         /**
          * @brief Retrieve a sound alias for provided ID.
@@ -428,7 +425,7 @@ namespace LowEngine {
          * @param path Filesystem path to the emitter file (.emitter).
          * @return ID of the loaded emitter. Returns Config::INVALID_ID on failure.
          */
-    	static std::size_t LoadEmitter(const std::string& alias, const std::string& path);
+        static std::size_t LoadEmitter(const std::string& alias, const std::string& path);
 
         /**
          * @brief Serialize an Emitter to a JSON file in the project's emitters directory.
@@ -442,7 +439,8 @@ namespace LowEngine {
          * @param fileName Name of the output file, without extension.
          * @return True on success. False if the file could not be opened or written.
          */
-    	static bool SaveEmitter(Particles::Emitter& emitter, const std::filesystem::path& projectDirectory, const std::string& fileName);
+        static bool SaveEmitter(Particles::Emitter& emitter, const std::filesystem::path& projectDirectory,
+                                const std::string& fileName);
 
         /**
          * @brief Unload an emitter by its ID.
@@ -467,21 +465,21 @@ namespace LowEngine {
          * @param emitterAlias Alias to look up.
          * @return True if an emitter with that alias exists, false otherwise.
          */
-    	static bool EmitterExists(const std::string& emitterAlias);
+        static bool EmitterExists(const std::string& emitterAlias);
 
         /**
          * @brief Retrieve an Emitter by its ID.
          * @param emitterId ID returned by LoadEmitter.
          * @return Reference to the requested Emitter.
          */
-    	static Particles::Emitter& GetEmitter(std::size_t emitterId);
+        static Particles::Emitter& GetEmitter(std::size_t emitterId);
 
         /**
          * @brief Retrieve an Emitter by its alias.
          * @param emitterAlias Alias registered with LoadEmitter.
          * @return Reference to the requested Emitter.
          */
-    	static Particles::Emitter& GetEmitter(const std::string& emitterAlias);
+        static Particles::Emitter& GetEmitter(const std::string& emitterAlias);
 
         /**
          * @brief Retrieve the alias of an Emitter by its ID.
@@ -522,7 +520,8 @@ namespace LowEngine {
          * @param assetDirectory
          * @return true if assets were loaded successfully, false otherwise.
 		 */
-        static bool LoadFromJSON(const nlohmann::basic_json<nlohmann::ordered_map>& assetsJson, const std::filesystem::path& assetDirectory);
+        static bool LoadFromJSON(const nlohmann::basic_json<nlohmann::ordered_map>& assetsJson,
+                                 const std::filesystem::path& assetDirectory);
 
         /**
          * @brief Unload all loaded assets, including textures, sounds, fonts, and tile maps and others.
@@ -554,27 +553,29 @@ namespace LowEngine {
 
         static void LoadTerrainLayerData(const Terrain::LayerDefinition* terrainLayerDefinition, Terrain::TileMap* map);
 
-        static void LoadFeatureLayerData(const Terrain::LayerDefinition* featuresLayerDefinition, Terrain::TileMap* map);
+        static void LoadFeatureLayerData(const Terrain::LayerDefinition* featuresLayerDefinition,
+                                         Terrain::TileMap* map);
 
-        static void ReadNavDataForLayer(Terrain::TileMap* map, Terrain::Layer* layer, const Terrain::LayerDefinition* layerDefinition);
+        static void ReadNavDataForLayer(Terrain::TileMap* map, Terrain::Layer* layer,
+                                        const Terrain::LayerDefinition* layerDefinition);
 
-        std::vector<std::unique_ptr<Terrain::TileMap> > _maps;
+        std::vector<std::unique_ptr<Terrain::TileMap>> _maps;
         std::unordered_map<std::string, size_t> _mapAliases;
 
-        std::vector<std::unique_ptr<Files::Texture> > _textures;
+        std::vector<std::unique_ptr<Files::Texture>> _textures;
         std::unordered_map<std::string, size_t> _textureAliases;
-        std::unordered_map<size_t, std::unique_ptr<Animation::SpriteSheet> > _spriteSheets;
+        std::unordered_map<size_t, std::unique_ptr<Animation::SpriteSheet>> _spriteSheets;
 
-        std::vector<std::unique_ptr<sf::Font> > _fonts;
+        std::vector<std::unique_ptr<sf::Font>> _fonts;
         std::unordered_map<std::string, size_t> _fontAliases;
 
-        std::vector<std::unique_ptr<Files::SoundBuffer> > _sounds;
+        std::vector<std::unique_ptr<Files::SoundBuffer>> _sounds;
         std::unordered_map<std::string, size_t> _soundAliases;
 
-        std::vector<std::unique_ptr<Files::Music> > _music;
+        std::vector<std::unique_ptr<Files::Music>> _music;
         std::unordered_map<std::string, size_t> _musicAliases;
 
-    	std::vector<std::unique_ptr<Particles::Emitter>> _emitters;
-    	std::unordered_map<std::string, size_t> _emitterAliases;
+        std::vector<std::unique_ptr<Particles::Emitter>> _emitters;
+        std::unordered_map<std::string, size_t> _emitterAliases;
     };
 }

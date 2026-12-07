@@ -67,7 +67,7 @@ namespace LowEngine::Terrain {
          *
          * Contains information about texture, cell size, cell count and other properties.
 		 */
-		LayerDefinition Definition;
+        LayerDefinition Definition;
 
         /**
          * @brief ID of the texture that is used for this layer.
@@ -120,8 +120,7 @@ namespace LowEngine::Terrain {
          * @param defaultTexture A reference to the sf::Texture object used to initialize the layer's sprite.
          * It provides the graphical representation for this layer.
          */
-        explicit Layer(const sf::Texture& defaultTexture) : _sprite(defaultTexture) {
-        }
+        explicit Layer(const sf::Texture& defaultTexture) : _sprite(defaultTexture) {}
 
         ~Layer() = default;
 

@@ -5,7 +5,7 @@
 
 namespace LowEngine::Terrain {
     void TerrainManager::Update(float deltaTime) {
-        for (auto& layer: _layers) {
+        for (auto& layer : _layers) {
             if (Assets::HasSpriteSheet(layer.GetTextureId())) {
                 layer.Update(deltaTime, Assets::GetSpriteSheet(layer.GetTextureId()));
             }
@@ -13,9 +13,7 @@ namespace LowEngine::Terrain {
     }
 
     void TerrainManager::CollectDrawables(std::vector<SceneDrawable>& drawables) {
-        for (auto& layer: _layers) {
-            layer.CollectDrawables(drawables);
-        }
+        for (auto& layer : _layers) { layer.CollectDrawables(drawables); }
     }
 
     void TerrainManager::AddEmptyLayer() {
@@ -33,17 +31,12 @@ namespace LowEngine::Terrain {
     bool TerrainManager::DeserializeFromJSON(const nlohmann::ordered_json& json) {
         if (json.contains("navBounds")) {
             auto& b = json["navBounds"];
-            NavBounds = sf::IntRect(
-                {b["x"].get<int>(), b["y"].get<int>()},
-                {b["w"].get<int>(), b["h"].get<int>()}
-            );
+            NavBounds = sf::IntRect({b["x"].get<int>(), b["y"].get<int>()}, {b["w"].get<int>(), b["h"].get<int>()});
         }
         if (json.contains("layers")) {
-            for (auto& layerJson: json["layers"]) {
+            for (auto& layerJson : json["layers"]) {
                 _layers.emplace_back();
-                if (!_layers.back().DeserializeFromJSON(layerJson)) {
-                    return false;
-                }
+                if (!_layers.back().DeserializeFromJSON(layerJson)) { return false; }
             }
         }
         _navigationDirty = true;
@@ -52,9 +45,7 @@ namespace LowEngine::Terrain {
     }
 
     void TerrainManager::CopyLayersFrom(const TerrainManager& terrain) {
-        for (auto& layer: terrain._layers) {
-            _layers.emplace_back(layer);
-        }
+        for (auto& layer : terrain._layers) { _layers.emplace_back(layer); }
         NavBounds = terrain.NavBounds;
         _navigationDirty = true;
         _collisionsDirty = true;
@@ -63,16 +54,11 @@ namespace LowEngine::Terrain {
     nlohmann::ordered_json TerrainManager::SerializeToJSON() {
         nlohmann::ordered_json json;
         json["navBounds"] = {
-            {"x", NavBounds.position.x},
-            {"y", NavBounds.position.y},
-            {"w", NavBounds.size.x},
-            {"h", NavBounds.size.y}
+            {"x", NavBounds.position.x}, {"y", NavBounds.position.y}, {"w", NavBounds.size.x}, {"h", NavBounds.size.y}
         };
 
         nlohmann::ordered_json layersJson = nlohmann::ordered_json::array();
-        for (auto& layer: _layers) {
-            layersJson.emplace_back(layer.SerializeToJSON());
-        }
+        for (auto& layer : _layers) { layersJson.emplace_back(layer.SerializeToJSON()); }
         json["layers"] = layersJson;
         return json;
     }
@@ -98,25 +84,18 @@ namespace LowEngine::Terrain {
 
         for (int localY = 0; localY < size.y; ++localY) {
             for (int localX = 0; localX < size.x; ++localX) {
-                const sf::Vector2i worldCell{
-                    NavBounds.position.x + localX,
-                    NavBounds.position.y + localY
-                };
-                const std::size_t idx =
-                        static_cast<std::size_t>(localX) +
-                        static_cast<std::size_t>(localY) * _navGrid.Width;
+                const sf::Vector2i worldCell{NavBounds.position.x + localX, NavBounds.position.y + localY};
+                const std::size_t idx = static_cast<std::size_t>(localX) + static_cast<std::size_t>(localY) * _navGrid.
+                    Width;
 
                 auto& cell = _navGrid.Cells[idx];
-                cell.Position = {
-                    static_cast<unsigned>(localX),
-                    static_cast<unsigned>(localY)
-                };
+                cell.Position = {static_cast<unsigned>(localX), static_cast<unsigned>(localY)};
 
                 std::uint8_t mask = ::LowEngine::TileMap::Traversal::All;
                 std::uint8_t cost = 1;
                 bool anyContribution = false;
 
-                for (const auto& layer: _layers) {
+                for (const auto& layer : _layers) {
                     if (!layer.ContributesToNavigation) continue;
                     const ::LowEngine::TileMap::Tile* tile = layer.FindTile(worldCell);
                     if (!tile) continue;
@@ -125,9 +104,7 @@ namespace LowEngine::Terrain {
                     if (tile->EntryCost > cost) cost = tile->EntryCost;
                 }
 
-                if (!anyContribution) {
-                    mask = ::LowEngine::TileMap::Traversal::None;
-                }
+                if (!anyContribution) { mask = ::LowEngine::TileMap::Traversal::None; }
 
                 cell.IsWalkable = (mask & ::LowEngine::TileMap::Traversal::Walk) != 0;
                 cell.IsSwimmable = (mask & ::LowEngine::TileMap::Traversal::Swim) != 0;
@@ -148,12 +125,12 @@ namespace LowEngine::Terrain {
 
         ClearCollisions();
 
-        for (const auto& layer: _layers) {
+        for (const auto& layer : _layers) {
             if (!layer.ContributesToCollision) continue;
             if (layer.TileSize.x == 0 || layer.TileSize.y == 0) continue;
 
             auto& tiles = layer.GetTiles();
-            for (auto& [cell, tile]: tiles) {
+            for (auto& [cell, tile] : tiles) {
                 if (tile.HasCollision == false) continue;
 
                 if (!CreateBodyIfEmpty(worldId)) return;
@@ -163,8 +140,8 @@ namespace LowEngine::Terrain {
                 float centerX = x + static_cast<float>(layer.TileSize.x) * 0.5f;
                 float centerY = y + static_cast<float>(layer.TileSize.y) * 0.5f;
 
-                auto box = b2MakeOffsetBox(layer.TileSize.x * 0.5f, layer.TileSize.y * 0.5f,
-                                           {centerX, centerY}, b2MakeRot(0.0f));
+                auto box = b2MakeOffsetBox(layer.TileSize.x * 0.5f, layer.TileSize.y * 0.5f, {centerX, centerY},
+                                           b2MakeRot(0.0f));
                 b2ShapeDef shapeDef = b2DefaultShapeDef();
                 shapeDef.isSensor = false;
                 shapeDef.enableContactEvents = true;
@@ -176,9 +153,7 @@ namespace LowEngine::Terrain {
     }
 
     void TerrainManager::ClearCollisions() {
-        if (B2_IS_NON_NULL(_collisionBodyId) && b2Body_IsValid(_collisionBodyId)) {
-            b2DestroyBody(_collisionBodyId);
-        }
+        if (B2_IS_NON_NULL(_collisionBodyId) && b2Body_IsValid(_collisionBodyId)) { b2DestroyBody(_collisionBodyId); }
         _collisionBodyId = b2_nullBodyId;
         _collisionsDirty = true;
     }

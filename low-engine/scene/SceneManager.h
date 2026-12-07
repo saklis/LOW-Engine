@@ -78,7 +78,7 @@ namespace LowEngine {
          * @param index Index of the scene.
          * @return Pointer to scene. Returns nullptr in case of error.
 		 */
-		Scene* GetScene(size_t index);
+        Scene* GetScene(size_t index);
 
         /**
          * @brief Retrieve pointer to scene that is marked as 'current'.
@@ -113,6 +113,7 @@ namespace LowEngine {
          * @brief Destroy all scenes.
          */
         void DestroyAll();
+
     protected:
         std::vector<std::unique_ptr<Scene>> _scenes;
         size_t _currentSceneIndex;

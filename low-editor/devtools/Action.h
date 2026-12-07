@@ -9,9 +9,9 @@ namespace LowEngine {
      * @brief Mouse button roles used by the editor input system.
      */
     enum class MouseAction : std::uint8_t {
-        Primary,    /**< Left mouse button. */
-        Secondary,  /**< Right mouse button. */
-        Tertiary    /**< Middle mouse button. */
+        Primary, /**< Left mouse button. */
+        Secondary, /**< Right mouse button. */
+        Tertiary /**< Middle mouse button. */
     };
 
     enum class MouseScrollAction : std::uint8_t {
@@ -23,16 +23,16 @@ namespace LowEngine {
      * @brief State of a single mouse button action for the current frame.
      */
     struct Mouse {
-        bool Started = false;              /**< True if the button was pressed this frame. */
-        bool Pressed = false;              /**< True if the button is pressed. */
-        bool Stopped = false;              /**< True if the button was released this frame. */
-        sf::Vector2i MouseScreenPosition;   /**< Screen-space position of the cursor at press time. */
+        bool Started = false; /**< True if the button was pressed this frame. */
+        bool Pressed = false; /**< True if the button is pressed. */
+        bool Stopped = false; /**< True if the button was released this frame. */
+        sf::Vector2i MouseScreenPosition; /**< Screen-space position of the cursor at press time. */
     };
 
     struct Key {
-        bool Started = false;              /**< True if the button was pressed this frame. */
-        bool Pressed = false;              /**< True if the button is pressed. */
-        bool Stopped = false;              /**< True if the button was released this frame. */
+        bool Started = false; /**< True if the button was pressed this frame. */
+        bool Pressed = false; /**< True if the button is pressed. */
+        bool Stopped = false; /**< True if the button was released this frame. */
     };
 
     /**

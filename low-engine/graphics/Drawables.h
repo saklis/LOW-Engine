@@ -16,8 +16,8 @@ namespace LowEngine {
      */
     struct VertexArrayDrawable {
         const sf::VertexArray* vertices = nullptr;
-        const sf::Texture*     texture  = nullptr;
-        int                    DrawOrder = 0;
+        const sf::Texture* texture = nullptr;
+        int DrawOrder = 0;
     };
 
     /**

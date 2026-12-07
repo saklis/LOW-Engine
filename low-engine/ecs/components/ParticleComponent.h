@@ -5,7 +5,9 @@
 #include "assets/particles/Particle.h"
 #include "ecs/IComponent.h"
 
-namespace LowEngine::Animation { struct AnimationClip; }
+namespace LowEngine::Animation {
+    struct AnimationClip;
+}
 
 namespace LowEngine::ECS {
     /**
@@ -42,8 +44,7 @@ namespace LowEngine::ECS {
         sf::Vector2f PositionOffset = sf::Vector2f(0.0f, 0.0f);
 
         explicit ParticleComponent(Memory::Memory* memory)
-            : IComponent(memory) {
-        }
+            : IComponent(memory) {}
 
         /**
          * @brief Copy constructor. Only copies configuration fields (EmitterId, DrawOrder).
@@ -51,8 +52,7 @@ namespace LowEngine::ECS {
          * Runtime state (_particles, _vertices, _playing, _emissionAccumulator) starts fresh.
          */
         ParticleComponent(Memory::Memory* memory, ParticleComponent const* other)
-            : IComponent(memory, other), EmitterId(other->EmitterId), DrawOrder(other->DrawOrder) {
-        }
+            : IComponent(memory, other), EmitterId(other->EmitterId), DrawOrder(other->DrawOrder) {}
 
         ~ParticleComponent() override = default;
 

@@ -57,16 +57,13 @@ namespace LowEngine::ECS {
          */
         bool Loop = true;
 
-        explicit AnimatedSpriteComponent(Memory::Memory* memory)
-            : IComponent(memory), Sprite(Assets::GetDefaultTexture()) {
-        }
+        explicit AnimatedSpriteComponent(Memory::Memory* memory) :
+            IComponent(memory), Sprite(Assets::GetDefaultTexture()) {}
 
-        AnimatedSpriteComponent(Memory::Memory* memory, AnimatedSpriteComponent const* other)
-            : IComponent(memory, other),
-              TextureId(other->TextureId), Sprite(other->Sprite), DrawOrder(other->DrawOrder),
-              CurrentClipName(other->CurrentClipName),
-              CurrentFrame(other->CurrentFrame), FrameTime(other->FrameTime), Loop(other->Loop) {
-        }
+        AnimatedSpriteComponent(Memory::Memory* memory, AnimatedSpriteComponent const* other) :
+            IComponent(memory, other), TextureId(other->TextureId), Sprite(other->Sprite), DrawOrder(other->DrawOrder),
+            CurrentClipName(other->CurrentClipName), CurrentFrame(other->CurrentFrame), FrameTime(other->FrameTime),
+            Loop(other->Loop) {}
 
         /**
          * @brief Set texture that will be used as source for animation frames.
@@ -101,15 +98,11 @@ namespace LowEngine::ECS {
          */
         void Stop();
 
-        void Initialize() override {
-        }
-        
+        void Initialize() override {}
 
         void Update(float deltaTime) override;
 
-        void Draw(/* out */std::vector<SceneDrawable>& drawables) override {
-            drawables.emplace_back(Sprite);
-        }
+        void Draw(/* out */ std::vector<SceneDrawable>& drawables) override;
 
         nlohmann::ordered_json SerializeToJSON() override;
         bool DeserializeFromJSON(const nlohmann::ordered_json& jsonData) override;

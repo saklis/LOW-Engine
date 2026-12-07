@@ -6,9 +6,7 @@
 
 namespace LowEngine::Animation {
     void AnimationClip::RecalculateFrames(const Animation::SpriteSheet& spriteSheet) {
-        if (Frames.size() != FrameCount) {
-            Frames.resize(FrameCount);
-        }
+        if (Frames.size() != FrameCount) { Frames.resize(FrameCount); }
 
         auto firstFrame = Frames[0];
         for (size_t i = 1; i < FrameCount; i++) {
@@ -18,7 +16,8 @@ namespace LowEngine::Animation {
             Frames[i].size.y = spriteSheet.FrameSize.y;
         }
 
-        StartFrame = Frames[0].position.x / spriteSheet.FrameSize.x + (Frames[0].position.y / spriteSheet.FrameSize.y) * spriteSheet.FrameCount.x;
+        StartFrame = Frames[0].position.x / spriteSheet.FrameSize.x + (Frames[0].position.y / spriteSheet.FrameSize.y) *
+            spriteSheet.FrameCount.x;
         EndFrame = StartFrame + FrameCount - 1;
     }
 
@@ -31,8 +30,8 @@ namespace LowEngine::Animation {
         return tile;
     }
 
-    void SpriteSheet::AddAnimationClip(const std::string& name, size_t frameIndex, size_t frameCount, float frameDuration,
-                                       const sf::Vector2<size_t>& firstFrameOrigin) {
+    void SpriteSheet::AddAnimationClip(const std::string& name, size_t frameIndex, size_t frameCount,
+                                       float frameDuration, const sf::Vector2<size_t>& firstFrameOrigin) {
         if (!HasAnimationClip(name)) {
             auto anim = std::make_unique<AnimationClip>();
             anim->Name = name;
@@ -55,28 +54,19 @@ namespace LowEngine::Animation {
             }
             _animations[name] = std::move(anim);
             _log->debug("Animation clip added with name: '{}'", name);
-        } else {
-            _log->error("Animation clip with name '{}' already exists!", name);
         }
+        else { _log->error("Animation clip with name '{}' already exists!", name); }
     }
 
-    bool SpriteSheet::HasAnimationClip(const std::string& name) const {
-        return _animations.contains(name);
-    }
+    bool SpriteSheet::HasAnimationClip(const std::string& name) const { return _animations.contains(name); }
 
-    void SpriteSheet::RemoveAnimationClip(const std::string& name) {
-        _animations.erase(name);
-    }
+    void SpriteSheet::RemoveAnimationClip(const std::string& name) { _animations.erase(name); }
 
     std::vector<std::string> SpriteSheet::GetAnimationClipNames() {
         std::vector<std::string> names;
-        for (const auto& animName : _animations | std::views::keys) {
-            names.emplace_back(animName);
-        }
+        for (const auto& animName : _animations | std::views::keys) { names.emplace_back(animName); }
         return names;
     }
 
-    Animation::AnimationClip& SpriteSheet::GetAnimationClip(const std::string& name) {
-        return *_animations[name];
-    }
+    Animation::AnimationClip& SpriteSheet::GetAnimationClip(const std::string& name) { return *_animations[name]; }
 }

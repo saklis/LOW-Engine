@@ -9,5 +9,4 @@ namespace LowEngine {
         void AddAnimatedSpriteComponent(Scene* scene, std::size_t entityId);
         void DrawAnimatedSpriteEditor(Scene* scene, std::size_t entityId);
     }
-
 }

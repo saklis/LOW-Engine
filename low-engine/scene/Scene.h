@@ -13,11 +13,11 @@
 #include "terrain/TerrainManager.h"
 
 namespace LowEngine {
-	namespace ECS {
-		class Entity;
-	}
+    namespace ECS {
+        class Entity;
+    }
 
-	/**
+    /**
      * @brief Represents a scene containing entities.
      *
      * It provides functionality to add, remove, and manipulate elements in the scene.
@@ -170,7 +170,7 @@ namespace LowEngine {
          * @brief Retreieve pointer to collection of all Entities in this scene.
          * @return Pointer to Entities' collection.
          */
-        std::vector<std::unique_ptr<ECS::IEntity> >* GetEntities();
+        std::vector<std::unique_ptr<ECS::IEntity>>* GetEntities();
 
         /**
          * @brief Add new Component to the Entity in this scene.
@@ -180,7 +180,7 @@ namespace LowEngine {
          * @param args List of arguments that should be passed to Component's constructor.
          * @return Pointer to new Component. Returns nullptr in case of error.
          */
-        template<typename T, typename... Args>
+        template <typename T, typename... Args>
         T* AddComponent(size_t entityId, Args&&... args) {
             return _memory.CreateComponent<T>(entityId, std::forward<Args>(args)...);
         }
@@ -190,10 +190,8 @@ namespace LowEngine {
          * @param entityId Id of the Entity that owns Component.
          * @return True if Component is safe to destroy, False otherwise.
          */
-        template<typename T>
-        bool IsComponentSafeToDestroy(size_t entityId) {
-            return _memory.IsComponentSafeToDestroy<T>(entityId);
-        }
+        template <typename T>
+        bool IsComponentSafeToDestroy(size_t entityId) { return _memory.IsComponentSafeToDestroy<T>(entityId); }
 
         /**
          * @brief Remove Component from Entity in this scene.
@@ -202,10 +200,8 @@ namespace LowEngine {
          *
          * This method will remove Component from Entity and destroy it.
          */
-        template<typename T>
-        void DestroyComponent(size_t entityId) {
-            _memory.DestroyComponent<T>(entityId);
-        }
+        template <typename T>
+        void DestroyComponent(size_t entityId) { _memory.DestroyComponent<T>(entityId); }
 
         /**
          * @brief Retrieve pointer to Component owned by provided Entity.
@@ -213,10 +209,8 @@ namespace LowEngine {
          * @param entityId Id of the Entity.
          * @return Pointer to Component. Returns nullptr in case of error.
          */
-        template<typename T>
-        T* GetComponent(size_t entityId) {
-            return _memory.GetComponent<T>(entityId);
-        }
+        template <typename T>
+        T* GetComponent(size_t entityId) { return _memory.GetComponent<T>(entityId); }
 
         /**
          * @brief Retrieve pointer to Component owned by provided Entity.
@@ -246,7 +240,7 @@ namespace LowEngine {
          * @param entityId Id of the Entity.
          * @return True if provided Entity is current camera. False otherwise.
 		 */
-		bool IsCurrentCamera(size_t entityId);
+        bool IsCurrentCamera(size_t entityId);
 
         /**
          * @brief Inform current camera entity that window size changed.
@@ -266,7 +260,7 @@ namespace LowEngine {
         void Destroy();
 
     protected:
-		b2WorldId _box2dWorldId = b2_nullWorldId;
+        b2WorldId _box2dWorldId = b2_nullWorldId;
         size_t _cameraEntityId = Config::INVALID_ID;
         SpriteSortingMethod _spriteSortingMethod = SpriteSortingMethod::DrawOrder;
         Memory::Memory _memory;
@@ -274,7 +268,7 @@ namespace LowEngine {
         /**
          * @brief Register default component types in the memory manager.
 		 */
-		void RegisterDefaultComponentTypes();
+        void RegisterDefaultComponentTypes();
 
         b2WorldDef GetB2WorldDef();
     };

@@ -35,23 +35,19 @@ namespace LowEngine::ECS {
         int DrawOrder = 0;
 
         explicit SpriteComponent(Memory::Memory* memory)
-            : IComponent(memory), Sprite(Assets::GetDefaultTexture()) {
-        }
+            : IComponent(memory), Sprite(Assets::GetDefaultTexture()) {}
 
         SpriteComponent(Memory::Memory* memory, SpriteComponent const* other)
-            : IComponent(memory, other), TextureId(other->TextureId), Sprite(other->Sprite), DrawOrder(other->DrawOrder) {
-        }
+            : IComponent(memory, other), TextureId(other->TextureId), Sprite(other->Sprite),
+              DrawOrder(other->DrawOrder) {}
 
         virtual ~SpriteComponent() = default;
 
-        void Initialize() override {
-        }
+        void Initialize() override {}
 
         void Update(float deltaTime) override;
 
-        void Draw(/* out */std::vector<SceneDrawable>& drawables) override {
-            drawables.emplace_back(Sprite);
-        }
+        void Draw(/* out */ std::vector<SceneDrawable>& drawables) override;
 
         nlohmann::ordered_json SerializeToJSON() override;
         bool DeserializeFromJSON(const nlohmann::ordered_json& jsonData) override;

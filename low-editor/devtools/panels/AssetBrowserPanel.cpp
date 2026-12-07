@@ -10,7 +10,6 @@
 #include "asset_browser/MusicBrowser.h"
 
 namespace LowEngine::Panels {
-
     void DrawAssetBrowser(Game& game, bool& isVisible) {
         ImVec2 center = ImGui::GetMainViewport()->GetCenter();
         auto size = ImVec2(1224, 768);
@@ -58,5 +57,4 @@ namespace LowEngine::Panels {
             ImGui::EndPopup();
         }
     }
-
 }

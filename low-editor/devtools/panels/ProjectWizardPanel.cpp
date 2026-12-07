@@ -15,7 +15,6 @@
 #include "log/Log.h"
 
 namespace LowEngine::Panels {
-
     static void InitStaticCharArray(char* arr, size_t length, const std::string& value) {
         if (std::strlen(arr) == 0) {
             std::strncpy(arr, value.c_str(), length);
@@ -32,7 +31,7 @@ namespace LowEngine::Panels {
             std::filesystem::create_directories(projectDir);
 
             auto projectFilePath = std::filesystem::path(projectDir) / std::filesystem::path(
-                                       projectName + Config::PROJECT_FILE_EXTENSION);
+                projectName + Config::PROJECT_FILE_EXTENSION);
 
             std::ofstream projectFile(projectFilePath.string());
             if (!projectFile.is_open()) {
@@ -63,9 +62,8 @@ namespace LowEngine::Panels {
 
             isVisible = false;
             ImGui::CloseCurrentPopup();
-        } else {
-            _log->error("Failed to create project: Project name and path shouldn't be empty.");
         }
+        else { _log->error("Failed to create project: Project name and path shouldn't be empty."); }
     }
 
     void DrawProjectWizard(Game& game, bool& isVisible) {
@@ -127,21 +125,20 @@ namespace LowEngine::Panels {
             ImGui::InputText("##ProjectName", projectName, sizeof(projectName));
 
             bool projectNameExists = false;
-            auto theoreticalProjectFile = std::filesystem::path(projectPath) / std::filesystem::path(projectName)
-                                          / std::filesystem::path(projectName).concat(Config::PROJECT_FILE_EXTENSION);
+            auto theoreticalProjectFile = std::filesystem::path(projectPath) / std::filesystem::path(projectName) /
+                std::filesystem::path(projectName).concat(Config::PROJECT_FILE_EXTENSION);
 
             if (std::filesystem::exists(theoreticalProjectFile)) {
                 projectNameExists = true;
                 ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Project with this name already exists!");
-            } else {
+            }
+            else {
                 projectNameExists = false;
                 ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), "Project name is available.");
             }
 
             if (projectNameExists) ImGui::BeginDisabled();
-            if (ImGui::Button("Create new project")) {
-                CreateNewProject(game, projectName, projectPath, isVisible);
-            }
+            if (ImGui::Button("Create new project")) { CreateNewProject(game, projectName, projectPath, isVisible); }
             if (projectNameExists) ImGui::EndDisabled();
 
             ImGui::Dummy(ImVec2{0.0f, 50.0f});
@@ -153,7 +150,7 @@ namespace LowEngine::Panels {
 
             std::vector<std::filesystem::path> projects;
             if (auto projectsDir = std::filesystem::path(projectPath); std::filesystem::exists(projectsDir) &&
-                                                                       std::filesystem::is_directory(projectsDir)) {
+                std::filesystem::is_directory(projectsDir)) {
                 for (const auto& entry : std::filesystem::directory_iterator(projectsDir)) {
                     if (entry.is_directory()) {
                         for (const auto& file : std::filesystem::directory_iterator(entry.path())) {
@@ -170,8 +167,7 @@ namespace LowEngine::Panels {
                 std::string localProjectPath = project.parent_path().string();
 
                 if (ImGui::ImageButton(localProjectName.c_str(), EditorAssets::ProjectIconTexture()->getNativeHandle(),
-                                       ImVec2(50, 50), ImVec2(0.0f, 0.0f),
-                                       ImVec2(1.0f, 1.0f))) {
+                                       ImVec2(50, 50), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f))) {
                     DevTools::CloseProject(game);
                     DevTools::LoadProject(game, project.string());
 
@@ -201,5 +197,4 @@ namespace LowEngine::Panels {
             ImGui::EndPopup();
         }
     }
-
 }

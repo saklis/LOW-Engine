@@ -12,7 +12,6 @@
 #include "log/Log.h"
 
 namespace LowEngine::Panels {
-
     void DisplayTextureBrowser(Game& game, ImVec2 size) {
         int columnsCount = 8;
         int thumbnailSize = 124;
@@ -30,8 +29,7 @@ namespace LowEngine::Panels {
             IGFD::FileDialogConfig config;
             config.path = ".";
             config.fileName = "";
-            ImGuiFileDialog::Instance()->OpenDialog("SelectTextureToAdd", "Select texture to add...",
-                                                    ".png", config);
+            ImGuiFileDialog::Instance()->OpenDialog("SelectTextureToAdd", "Select texture to add...", ".png", config);
         }
         ImVec2 center = ImGui::GetMainViewport()->GetCenter();
         auto addTextureSize = ImVec2(800, 600);
@@ -41,7 +39,7 @@ namespace LowEngine::Panels {
         if (ImGuiFileDialog::Instance()->Display("SelectTextureToAdd")) {
             if (ImGuiFileDialog::Instance()->IsOk()) {
                 newTextureFile = std::filesystem::path(ImGuiFileDialog::Instance()->GetCurrentPath()) /
-                                 std::filesystem::path(ImGuiFileDialog::Instance()->GetCurrentFileName());
+                    std::filesystem::path(ImGuiFileDialog::Instance()->GetCurrentFileName());
                 showAddNewTextureDialog = true;
             }
             ImGuiFileDialog::Instance()->Close();
@@ -76,14 +74,12 @@ namespace LowEngine::Panels {
                 auto& texture = Assets::GetTexture(selectedTextureAlias);
 
                 float maxPreviewSize = 512.0f;
-                float aspectRatio = static_cast<float>(selectedTextureSize.x) / static_cast<float>(selectedTextureSize.y);
+                float aspectRatio = static_cast<float>(selectedTextureSize.x) / static_cast<float>(selectedTextureSize.
+                    y);
                 ImVec2 previewSize;
 
-                if (aspectRatio > 1.0f) {
-                    previewSize = ImVec2(maxPreviewSize, maxPreviewSize / aspectRatio);
-                } else {
-                    previewSize = ImVec2(maxPreviewSize * aspectRatio, maxPreviewSize);
-                }
+                if (aspectRatio > 1.0f) { previewSize = ImVec2(maxPreviewSize, maxPreviewSize / aspectRatio); }
+                else { previewSize = ImVec2(maxPreviewSize * aspectRatio, maxPreviewSize); }
 
                 ImGui::Text("Preview: %s", selectedTextureAlias.c_str());
                 ImGui::Separator();
@@ -105,8 +101,7 @@ namespace LowEngine::Panels {
             ImVec2 addNewTextureDialogCenter = ImGui::GetMainViewport()->GetCenter();
             auto addTextureDialogSize = ImVec2(750, 250);
             ImGui::SetNextWindowPos(ImVec2(addNewTextureDialogCenter.x - addTextureSize.x / 2,
-                                           addNewTextureDialogCenter.y - addTextureSize.y / 2),
-                                    ImGuiCond_Appearing);
+                                           addNewTextureDialogCenter.y - addTextureSize.y / 2), ImGuiCond_Appearing);
             ImGui::SetNextWindowSize(ImVec2(addTextureDialogSize.x, addTextureDialogSize.y), ImGuiCond_Appearing);
             if (ImGui::Begin("Add New Texture", &showAddNewTextureDialog,
                              ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize)) {
@@ -119,17 +114,16 @@ namespace LowEngine::Panels {
 
                 if (std::strlen(aliasBuffer) == 0) {
                     ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Alias cannot be empty!");
-                } else if (Assets::TextureExists(aliasBuffer)) {
-                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Texture with this alias already exists!");
-                } else {
-                    ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), "Alias is valid.");
                 }
+                else if (Assets::TextureExists(aliasBuffer)) {
+                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Texture with this alias already exists!");
+                }
+                else { ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), "Alias is valid."); }
 
                 if (ImGui::Button("Add Texture")) {
                     std::filesystem::path targetPath = std::filesystem::path(game.ProjectDirectory) /
-                                                       std::filesystem::path(Config::ASSETS_FOLDER_NAME) /
-                                                       std::filesystem::path(Config::TEXTURES_FOLDER_NAME) /
-                                                       newTextureFile.filename();
+                        std::filesystem::path(Config::ASSETS_FOLDER_NAME) / std::filesystem::path(
+                            Config::TEXTURES_FOLDER_NAME) / newTextureFile.filename();
                     std::filesystem::create_directories(targetPath.parent_path());
                     if (std::filesystem::exists(targetPath)) {
                         std::filesystem::remove(targetPath);
@@ -154,5 +148,4 @@ namespace LowEngine::Panels {
             }
         }
     }
-
 }

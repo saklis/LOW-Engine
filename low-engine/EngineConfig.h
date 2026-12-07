@@ -24,10 +24,16 @@ namespace LowEngine {
 		 */
         inline static const int DRAW_OVERLAY_LAYER_ID = 1000;
 
+        inline static const float DEFAULT_COLLIDER_SIZE = 32.0f;
+
+        inline static const float BOX2D_UNITS_PER_METER = 32.0f;
+
         /**
          * @brief Name of the logger used in the engine.
          */
         inline static const char* LOGGER_NAME = "low_engine_spdlog_logger_name";
+
+        inline static const std::string EMPTY_SCENE_DEFAULT_NAME = "empty scene";
 
         /**
          * @brief Arbitrary value treated as "null" value for any ID field defined as size_t.\
@@ -42,7 +48,7 @@ namespace LowEngine {
          * This alias is used to refer to a default texture that can be used in various components
          * when no specific texture is provided.
 		 */
-    	inline static const std::string DEFAULT_TEXTURE_ALIAS = "default";
+        inline static const std::string DEFAULT_TEXTURE_ALIAS = "default";
 
         /**
          * @brief Default alias for the sound that is used when no sound is specified.
@@ -50,7 +56,7 @@ namespace LowEngine {
          * This alias is used to refer to a default sound that can be used in various components
          * when no specific sound is provided.
 		 */
-		inline static const std::string DEFAULT_SOUND_ALIAS = "default";
+        inline static const std::string DEFAULT_SOUND_ALIAS = "default";
 
         /**
          * @brief Default alias for the font that is used when no font is specified.
@@ -58,7 +64,7 @@ namespace LowEngine {
          * This alias is used to refer to a default font that can be used in various components
          * when no specific font is provided.
 		 */
-		inline static const std::string DEFAULT_FONT_ALIAS = "default";
+        inline static const std::string DEFAULT_FONT_ALIAS = "default";
 
         /**
          * @brief Default file extension for project file.
@@ -80,15 +86,15 @@ namespace LowEngine {
          */
         inline static const std::string TEXTURES_FOLDER_NAME = "textures";
 
-    	/**
+        /**
 		 * @brief Default name for the sound assets directory.
 		 */
-		inline static const std::string SOUNDS_FOLDER_NAME = "sounds";
+        inline static const std::string SOUNDS_FOLDER_NAME = "sounds";
 
-    	/**
+        /**
 		 * @brief Default name for the music assets directory.
 		 */
-    	inline static const std::string MUSIC_FOLDER_NAME = "music";
+        inline static const std::string MUSIC_FOLDER_NAME = "music";
 
         /**
          * @brief Default name for the font assets directory.

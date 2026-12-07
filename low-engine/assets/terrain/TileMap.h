@@ -53,7 +53,8 @@ namespace LowEngine::Terrain {
          * @param defaultTexture The default texture applied to the tile map layers.
          * @return An instance of the TileMap class with initialized layers.
          */
-        explicit TileMap(const sf::Texture& defaultTexture) : TerrainLayer(defaultTexture), FeaturesLayer(defaultTexture) {
+        explicit TileMap(const sf::Texture& defaultTexture) : TerrainLayer(defaultTexture),
+                                                              FeaturesLayer(defaultTexture) {
             TerrainLayer.Type = LayerType::Terrain;
             FeaturesLayer.Type = LayerType::Features;
         }

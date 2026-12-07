@@ -15,12 +15,11 @@ namespace LowEngine {
 
         void DrawToolbar(Game& game, const sf::Vector2u& displaySize, float yOffset, size_t& selectedEntityId);
 
-        void DrawWorldOutliner(Scene* scene, int posX, int posY, int width, int height,
-                               size_t& selectedEntityId, int resetLayoutFrames);
+        void DrawWorldOutliner(Scene* scene, int posX, int posY, int width, int height, size_t& selectedEntityId,
+                               int resetLayoutFrames);
 
-        void DrawProperties(Scene* scene, int posX, int posY, int width, int height,
-                            size_t& selectedEntityId, int resetLayoutFrames,
-                            const std::vector<ComponentEditorBinding>& bindings);
+        void DrawProperties(Scene* scene, int posX, int posY, int width, int height, size_t& selectedEntityId,
+                            int resetLayoutFrames, const std::vector<ComponentEditorBinding>& bindings);
 
         void CurrentCameraControls(Game& game, Scene* scene);
     }

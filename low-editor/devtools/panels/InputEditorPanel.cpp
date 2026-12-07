@@ -7,7 +7,6 @@
 #include "log/Log.h"
 
 namespace LowEngine::Panels {
-
     void DrawInputEditor(Game& game, bool& isVisible, std::string& actionBeingBound) {
         ImVec2 center = ImGui::GetMainViewport()->GetCenter();
         auto size = ImVec2(1224, 768);
@@ -23,9 +22,7 @@ namespace LowEngine::Panels {
 
             ImGui::SameLine();
 
-            if (ImGui::Button("Add New Action")) {
-                ImGui::OpenPopup("AddNewAction");
-            }
+            if (ImGui::Button("Add New Action")) { ImGui::OpenPopup("AddNewAction"); }
             if (ImGui::BeginPopup("AddNewAction")) {
                 static char nameBuffer[255] = "New Action";
                 static std::string errorMessage;
@@ -44,11 +41,13 @@ namespace LowEngine::Panels {
                             nameBuffer[sizeof(nameBuffer) - 1] = '\0';
 
                             ImGui::CloseCurrentPopup();
-                        } else {
+                        }
+                        else {
                             errorMessage = "Action '" + std::string(nameBuffer) + "' already exists.";
                             _log->warn("Action '{}' already exists.", nameBuffer);
                         }
-                    } else {
+                    }
+                    else {
                         errorMessage = "Action name cannot be empty.";
                         _log->warn("Action name cannot be empty.");
                     }
@@ -112,16 +111,16 @@ namespace LowEngine::Panels {
                                 break;
                             }
                         }
-                    } else {
+                    }
+                    else {
                         std::string inputName;
                         if (action.Type == Input::ActionType::Keyboard) {
                             inputName = game.Input.GetKeyName(action.Key);
-                        } else { inputName = game.Input.GetMouseButtonName(action.MouseButton); }
+                        }
+                        else { inputName = game.Input.GetMouseButtonName(action.MouseButton); }
 
                         ImGui::PushID(actionName.c_str());
-                        if (ImGui::Button(inputName.c_str(), ImVec2(-1, 0))) {
-                            actionBeingBound = actionName;
-                        }
+                        if (ImGui::Button(inputName.c_str(), ImVec2(-1, 0))) { actionBeingBound = actionName; }
                         ImGui::PopID();
                     }
 
@@ -151,8 +150,8 @@ namespace LowEngine::Panels {
 
                     ImGui::TableNextColumn();
                     if (ImGui::ImageButton(("##Delete" + actionName).c_str(),
-                                           EditorAssets::TrashTexture()->getNativeHandle(),
-                                           ImVec2{15.0f, 15.0f}, ImVec2{0.0f, 0.0f}, ImVec2{1.0f, 1.0f})) {
+                                           EditorAssets::TrashTexture()->getNativeHandle(), ImVec2{15.0f, 15.0f},
+                                           ImVec2{0.0f, 0.0f}, ImVec2{1.0f, 1.0f})) {
                         game.Input.RemoveAction(actionName.data());
                         break;
                     }
@@ -173,5 +172,4 @@ namespace LowEngine::Panels {
             ImGui::EndPopup();
         }
     }
-
 }

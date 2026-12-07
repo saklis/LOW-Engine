@@ -6,7 +6,7 @@
 int main() {
     // initialize the game engine
     LowEngine::Game game;
-	game.Title = "LOWEditor";
+    game.Title = "LOWEditor";
 
     // create temp background scene
     auto mainScene = game.Scenes.CreateScene("new scene");
@@ -24,9 +24,7 @@ int main() {
     // main loop
     while (game.IsWindowOpen()) {
         // build dev tools
-        for (auto windowEvent: game.WindowEvents) {
-            LowEngine::DevTools::ReadInput(game.Window, windowEvent);
-        }
+        for (auto windowEvent : game.WindowEvents) { LowEngine::DevTools::ReadInput(game.Window, windowEvent); }
 
         LowEngine::DevTools::Update(game.Window, game.DeltaTime);
         LowEngine::DevTools::Build(game);

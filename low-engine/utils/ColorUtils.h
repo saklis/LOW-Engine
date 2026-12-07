@@ -13,11 +13,7 @@ namespace LowEngine::Utils {
      * @return Interpolated color.
      */
     inline sf::Color LerpColor(sf::Color a, sf::Color b, float t) {
-        return sf::Color(
-            static_cast<uint8_t>(a.r + (b.r - a.r) * t),
-            static_cast<uint8_t>(a.g + (b.g - a.g) * t),
-            static_cast<uint8_t>(a.b + (b.b - a.b) * t),
-            static_cast<uint8_t>(a.a + (b.a - a.a) * t)
-        );
+        return sf::Color(static_cast<uint8_t>(a.r + (b.r - a.r) * t), static_cast<uint8_t>(a.g + (b.g - a.g) * t),
+                         static_cast<uint8_t>(a.b + (b.b - a.b) * t), static_cast<uint8_t>(a.a + (b.a - a.a) * t));
     }
 }

@@ -13,7 +13,6 @@
 #include "log/Log.h"
 
 namespace LowEngine::Panels {
-
     void DisplaySoundBrowser(const Game& game, ImVec2 size) {
         int columnsCount = 8;
         int thumbnailSize = 100;
@@ -40,7 +39,7 @@ namespace LowEngine::Panels {
         if (ImGuiFileDialog::Instance()->Display("SelectSoundToAdd")) {
             if (ImGuiFileDialog::Instance()->IsOk()) {
                 newSoundFile = std::filesystem::path(ImGuiFileDialog::Instance()->GetCurrentPath()) /
-                               std::filesystem::path(ImGuiFileDialog::Instance()->GetCurrentFileName());
+                    std::filesystem::path(ImGuiFileDialog::Instance()->GetCurrentFileName());
                 showAddNewSoundDialog = true;
             }
             ImGuiFileDialog::Instance()->Close();
@@ -53,8 +52,7 @@ namespace LowEngine::Panels {
 
         for (auto& alias : aliases) {
             if (ImGui::ImageButton(alias.c_str(), EditorAssets::SoundIconTexture()->getNativeHandle(),
-                                   ImVec2(thumbnailSize, thumbnailSize), ImVec2(0.0f, 0.0f),
-                                   ImVec2(1.0f, 1.0f))) {
+                                   ImVec2(thumbnailSize, thumbnailSize), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f))) {
                 selectedSoundAlias = alias;
                 showSoundPreviewWindow = true;
             }
@@ -96,8 +94,7 @@ namespace LowEngine::Panels {
             ImVec2 addNewSoundDialogCenter = ImGui::GetMainViewport()->GetCenter();
             auto addSoundDialogSize = ImVec2(750, 250);
             ImGui::SetNextWindowPos(ImVec2(addNewSoundDialogCenter.x - addSoundSize.x / 2,
-                                           addNewSoundDialogCenter.y - addSoundSize.y / 2),
-                                    ImGuiCond_Appearing);
+                                           addNewSoundDialogCenter.y - addSoundSize.y / 2), ImGuiCond_Appearing);
             ImGui::SetNextWindowSize(ImVec2(addSoundDialogSize.x, addSoundDialogSize.y), ImGuiCond_Appearing);
             if (ImGui::Begin("Add New Sound", &showAddNewSoundDialog,
                              ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize)) {
@@ -110,17 +107,16 @@ namespace LowEngine::Panels {
 
                 if (std::strlen(aliasBuffer) == 0) {
                     ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Alias cannot be empty!");
-                } else if (Assets::SoundExists(aliasBuffer)) {
-                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Sound with this alias already exists!");
-                } else {
-                    ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), "Alias is valid.");
                 }
+                else if (Assets::SoundExists(aliasBuffer)) {
+                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Sound with this alias already exists!");
+                }
+                else { ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), "Alias is valid."); }
 
                 if (ImGui::Button("Add Sound")) {
                     std::filesystem::path targetPath = std::filesystem::path(game.ProjectDirectory) /
-                                                       std::filesystem::path(Config::ASSETS_FOLDER_NAME) /
-                                                       std::filesystem::path(Config::SOUNDS_FOLDER_NAME) /
-                                                       newSoundFile.filename();
+                        std::filesystem::path(Config::ASSETS_FOLDER_NAME) / std::filesystem::path(
+                            Config::SOUNDS_FOLDER_NAME) / newSoundFile.filename();
                     std::filesystem::create_directories(targetPath.parent_path());
                     if (std::filesystem::exists(targetPath)) {
                         std::filesystem::remove(targetPath);
@@ -145,5 +141,4 @@ namespace LowEngine::Panels {
             }
         }
     }
-
 }

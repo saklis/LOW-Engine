@@ -21,9 +21,9 @@ namespace LowEngine::Particles {
          * @brief Determines how each particle's visual is sourced from the texture.
          */
         enum class SpriteMode {
-            FullTexture,      /**< Entire texture is used as the particle sprite. */
+            FullTexture, /**< Entire texture is used as the particle sprite. */
             SpriteSheetFrame, /**< A single static frame from a sprite sheet. */
-            AnimationClip     /**< An animation clip plays on each particle. */
+            AnimationClip /**< An animation clip plays on each particle. */
         };
 
         /**

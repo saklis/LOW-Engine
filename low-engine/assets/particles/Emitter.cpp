@@ -5,38 +5,37 @@
 #include "log/Log.h"
 
 namespace LowEngine::Particles {
-
     nlohmann::ordered_json Emitter::SerializeToJSON() const {
         nlohmann::ordered_json json;
 
         json["TextureAlias"] = Assets::GetTextureAlias(TextureId);
-        json["Mode"]         = static_cast<int>(Mode);
-        json["FrameIndex"]   = FrameIndex;
+        json["Mode"] = static_cast<int>(Mode);
+        json["FrameIndex"] = FrameIndex;
         json["AnimClipName"] = AnimClipName;
 
-        json["EmissionRate"]  = EmissionRate;
-        json["BurstCount"]    = BurstCount;
-        json["MaxParticles"]  = MaxParticles;
-        json["Loop"]          = Loop;
+        json["EmissionRate"] = EmissionRate;
+        json["BurstCount"] = BurstCount;
+        json["MaxParticles"] = MaxParticles;
+        json["Loop"] = Loop;
 
         json["LifetimeMin"] = LifetimeMin;
         json["LifetimeMax"] = LifetimeMax;
 
-        json["SpeedMin"]     = SpeedMin;
-        json["SpeedMax"]     = SpeedMax;
-        json["SpreadAngle"]  = SpreadAngle;
-        json["Direction"]    = {{"x", Direction.x}, {"y", Direction.y}};
-        json["SpawnRadius"]        = SpawnRadius;
-        json["RotationSpeedMin"]   = RotationSpeedMin;
-        json["RotationSpeedMax"]   = RotationSpeedMax;
+        json["SpeedMin"] = SpeedMin;
+        json["SpeedMax"] = SpeedMax;
+        json["SpreadAngle"] = SpreadAngle;
+        json["Direction"] = {{"x", Direction.x}, {"y", Direction.y}};
+        json["SpawnRadius"] = SpawnRadius;
+        json["RotationSpeedMin"] = RotationSpeedMin;
+        json["RotationSpeedMax"] = RotationSpeedMax;
 
         json["ColorStart"] = {{"r", ColorStart.r}, {"g", ColorStart.g}, {"b", ColorStart.b}, {"a", ColorStart.a}};
-        json["ColorEnd"]   = {{"r", ColorEnd.r},   {"g", ColorEnd.g},   {"b", ColorEnd.b},   {"a", ColorEnd.a}};
+        json["ColorEnd"] = {{"r", ColorEnd.r}, {"g", ColorEnd.g}, {"b", ColorEnd.b}, {"a", ColorEnd.a}};
         json["ScaleStart"] = ScaleStart;
-        json["ScaleEnd"]   = ScaleEnd;
+        json["ScaleEnd"] = ScaleEnd;
 
-        json["Gravity"]    = {{"x", Gravity.x}, {"y", Gravity.y}};
-        json["DrawOrder"]  = DrawOrder;
+        json["Gravity"] = {{"x", Gravity.x}, {"y", Gravity.y}};
+        json["DrawOrder"] = DrawOrder;
 
         return json;
     }
@@ -49,7 +48,8 @@ namespace LowEngine::Particles {
                 return false;
             }
             TextureId = Assets::GetTextureId(alias);
-        } else {
+        }
+        else {
             _log->error("Emitter deserialization failed: missing 'TextureAlias' field.");
             return false;
         }
@@ -63,20 +63,20 @@ namespace LowEngine::Particles {
         FrameIndex = json.value("FrameIndex", std::size_t{0});
         AnimClipName = json.value("AnimClipName", std::string{});
 
-        EmissionRate  = json.value("EmissionRate",  10.0f);
-        BurstCount    = json.value("BurstCount",    std::size_t{0});
-        MaxParticles  = json.value("MaxParticles",  std::size_t{100});
-        Loop          = json.value("Loop",          false);
+        EmissionRate = json.value("EmissionRate", 10.0f);
+        BurstCount = json.value("BurstCount", std::size_t{0});
+        MaxParticles = json.value("MaxParticles", std::size_t{100});
+        Loop = json.value("Loop", false);
 
         LifetimeMin = json.value("LifetimeMin", 1.0f);
         LifetimeMax = json.value("LifetimeMax", 2.0f);
 
-        SpeedMin    = json.value("SpeedMin",    50.0f);
-        SpeedMax    = json.value("SpeedMax",    100.0f);
+        SpeedMin = json.value("SpeedMin", 50.0f);
+        SpeedMax = json.value("SpeedMax", 100.0f);
         SpreadAngle = json.value("SpreadAngle", 360.0f);
-        SpawnRadius       = json.value("SpawnRadius",       0.0f);
-        RotationSpeedMin  = json.value("RotationSpeedMin",  0.0f);
-        RotationSpeedMax  = json.value("RotationSpeedMax",  0.0f);
+        SpawnRadius = json.value("SpawnRadius", 0.0f);
+        RotationSpeedMin = json.value("RotationSpeedMin", 0.0f);
+        RotationSpeedMax = json.value("RotationSpeedMax", 0.0f);
 
         if (json.contains("Direction")) {
             Direction.x = json["Direction"].value("x", 0.0f);
@@ -97,7 +97,7 @@ namespace LowEngine::Particles {
         }
 
         ScaleStart = json.value("ScaleStart", 1.0f);
-        ScaleEnd   = json.value("ScaleEnd",   0.0f);
+        ScaleEnd = json.value("ScaleEnd", 0.0f);
 
         if (json.contains("Gravity")) {
             Gravity.x = json["Gravity"].value("x", 0.0f);

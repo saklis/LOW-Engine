@@ -21,16 +21,14 @@ namespace LowEngine::ECS {
         float ZoomFactor = 1.0f;
 
         explicit CameraComponent(Memory::Memory* memory)
-            : IComponent(memory) {
-        }
+            : IComponent(memory) {}
 
         CameraComponent(Memory::Memory* memory, CameraComponent const* other)
-            : IComponent(memory, other), _view(other->_view), ZoomFactor(other->ZoomFactor) {
-        }
+            : IComponent(memory, other), _view(other->_view), ZoomFactor(other->ZoomFactor) {}
 
         ~CameraComponent() override = default;
 
-        void Initialize() override{};
+        void Initialize() override {};
 
         void Update(float deltaTime) override;
 

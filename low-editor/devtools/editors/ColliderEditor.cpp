@@ -6,11 +6,11 @@
 #include "ecs/components/ColliderComponent.h"
 
 namespace LowEngine::Editors {
-	void AddColliderComponent(Scene* scene, std::size_t entityId) {
-		scene->AddComponent<ECS::ColliderComponent>(entityId);
-	}
+    void AddColliderComponent(Scene* scene, std::size_t entityId) {
+        scene->AddComponent<ECS::ColliderComponent>(entityId);
+    }
 
-	void DrawColliderEditor(Scene* scene, std::size_t entityId) {
+    void DrawColliderEditor(Scene* scene, std::size_t entityId) {
         auto cc = scene->GetComponent<ECS::ColliderComponent>(entityId);
         if (cc == nullptr) return;
 
@@ -32,8 +32,8 @@ namespace LowEngine::Editors {
         if (opened) {
             ImGui::Text("Type: ");
             ImGui::SameLine();
-			const char* typeStr = "";
-            switch (cc->Type) {
+            const char* typeStr = "";
+            switch (cc->GetType()) {
             case ECS::ColliderType::Static:
                 typeStr = "Static";
                 break;
@@ -45,24 +45,24 @@ namespace LowEngine::Editors {
                 break;
             }
             if (ImGui::BeginCombo("##ColliderType", typeStr)) {
-                if (ImGui::Selectable("Static", cc->Type == ECS::ColliderType::Static)) {
-                    cc->Type = ECS::ColliderType::Static;
+                if (ImGui::Selectable("Static", cc->GetType() == ECS::ColliderType::Static)) {
+                    cc->SetType(ECS::ColliderType::Static);
                 }
-                if (ImGui::Selectable("Dynamic", cc->Type == ECS::ColliderType::Dynamic)) {
-                    cc->Type = ECS::ColliderType::Dynamic;
+                if (ImGui::Selectable("Dynamic", cc->GetType() == ECS::ColliderType::Dynamic)) {
+                    cc->SetType(ECS::ColliderType::Dynamic);
                 }
-                if (ImGui::Selectable("Kinematic", cc->Type == ECS::ColliderType::Kinematic)) {
-                    cc->Type = ECS::ColliderType::Kinematic;
+                if (ImGui::Selectable("Kinematic", cc->GetType() == ECS::ColliderType::Kinematic)) {
+                    cc->SetType(ECS::ColliderType::Kinematic);
                 }
                 ImGui::EndCombo();
             }
 
             if (cc->HasBody()) {
-                switch (cc->Type) {
+                switch (cc->GetType()) {
                 case ECS::ColliderType::Static:
-	                break;
+                    break;
                 case ECS::ColliderType::Dynamic:
-	                break;
+                    break;
                 case ECS::ColliderType::Kinematic:
                     b2Vec2 currentPos = b2Body_GetPosition(cc->GetBodyId());
                     b2Rot currentRot = b2Body_GetRotation(cc->GetBodyId());
@@ -79,11 +79,12 @@ namespace LowEngine::Editors {
                         if (ax > halfW) halfW = ax;
                         if (ay > halfH) halfH = ay;
                     }
-                    float size[2] = { halfW * 2.0f, halfH * 2.0f };
+                    float size[2] = {halfW * 2.0f, halfH * 2.0f};
 
-					static float currentSize = size[0]; // Assuming it's a box collider, width and height should be the same
+                    static float currentSize = size[0];
+                    // Assuming it's a box collider, width and height should be the same
                     ImGui::Text("Size: ");
-					ImGui::SameLine();
+                    ImGui::SameLine();
                     ImGui::InputFloat("##PhysBodySize", &currentSize);
                     if (ImGui::IsItemDeactivatedAfterEdit()) {
                         constexpr float minSize = 0.001f;
@@ -92,17 +93,14 @@ namespace LowEngine::Editors {
                             b2Shape_SetPolygon(cc->GetShapeId(), &newPoly);
                         }
                     }
-	                break;
+                    break;
                 }
-            } else {
-	            if (ImGui::Button("Create physics body")) {
-					cc->CreateBoxCollider(0.5f, 0.5f);
-	            }
             }
+            else { ImGui::Text("There should be a physic body here!"); }
 
             ImGui::Text("Draw collider overly: ");
             ImGui::SameLine();
-			ImGui::Checkbox("##DrawColliderOverlay", &cc->DrawCollisionOverlay);
+            ImGui::Checkbox("##DrawColliderOverlay", &cc->DrawCollisionOverlay);
         }
-	}
+    }
 }

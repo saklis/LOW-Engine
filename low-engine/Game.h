@@ -39,7 +39,7 @@ namespace LowEngine {
          *
          * This is the name of the scene that will be loaded when project is opened.
 		 */
-		std::string DefaultSceneName;
+        std::string DefaultSceneName;
 
         /**
          * @brief The main window of the game.
@@ -53,7 +53,7 @@ namespace LowEngine {
          *
          * Useful to pull events outside from game's instance.
          */
-        std::vector<std::optional<sf::Event> > WindowEvents;
+        std::vector<std::optional<sf::Event>> WindowEvents;
 
         /**
          * @brief The time elapsed since the last frame.
@@ -88,36 +88,36 @@ namespace LowEngine {
 
         /**
          * @brief Default constructor for the Game class.
-         * 
+         *
          * Initializes a new game instance with default settings.
          * Creates a default scene and starts the logging system.
          */
         Game() : DeltaTime(sf::Time::Zero) {
             StartLog();
-            Scenes.CreateScene("default");
+            b2SetLengthUnitsPerMeter(Config::BOX2D_UNITS_PER_METER);
+            Scenes.CreateScene(Config::EMPTY_SCENE_DEFAULT_NAME);
         }
 
         /**
          * @brief Constructs a Game instance with a specified title.
-         * 
+         *
          * Initializes a new game instance with the provided title and starts the logging system.
          * Creates a default scene.
-         * 
+         *
          * @param gameTitle The title to be used for the game window.
          */
         explicit Game(const std::string& gameTitle) : Title(gameTitle), DeltaTime(sf::Time::Zero) {
             StartLog();
-            Scenes.CreateScene("default");
+            b2SetLengthUnitsPerMeter(Config::BOX2D_UNITS_PER_METER);
+            Scenes.CreateScene(Config::EMPTY_SCENE_DEFAULT_NAME);
         }
 
         /**
          * @brief Destructor for the Game class.
-         * 
+         *
          * Ensures proper cleanup by stopping the logging system.
          */
-        ~Game() {
-            StopLog();
-        }
+        ~Game() { StopLog(); }
 
         /**
          * @brief Initializes the game.
@@ -150,8 +150,7 @@ namespace LowEngine {
          * @tparam Extras The types of the additional callback functions.
          * @param callbackChain The additional callback functions to be executed after scene is prepared but before displaying.
          */
-        template<typename... Extras>
-            requires (std::is_invocable_r_v<void, Extras, sf::RenderWindow&> && ...)
+        template <typename... Extras> requires (std::is_invocable_r_v<void, Extras, sf::RenderWindow&> && ...)
         void Draw(Extras&&... callbackChain) {
             Window.clear();
             Scenes.GetCurrentScene()->Draw(Window);
@@ -168,7 +167,7 @@ namespace LowEngine {
          * @param filePath The path to save the project file.
          * @return true if the project was saved successfully, false otherwise.
 		 */
-		bool SaveProject(const std::string& filePath);
+        bool SaveProject(const std::string& filePath);
 
         /**
          * @brief Loads a project from a file.
@@ -191,8 +190,8 @@ namespace LowEngine {
 		 * @return true if the project was closed successfully, false otherwise.
 		 */
         void CloseProject();
-        
-    	/**
+
+        /**
          * @brief Loads a scene by its name.
          *
          * This function loads a scene with the specified name.
@@ -200,7 +199,7 @@ namespace LowEngine {
          *
 		 * @param sceneName The name of the scene to load.
 		 */
-    	void LoadScene(const std::string& sceneName);
+        void LoadScene(const std::string& sceneName);
 
     protected:
         sf::Clock _clock;
@@ -208,7 +207,7 @@ namespace LowEngine {
         /**
 		 * @brief The target delta time for fixed (physic) updates.
          */
-    	float _fixedDeltaTime = 1 / 60.0f;
+        float _fixedDeltaTime = 1 / 60.0f;
 
         /**
          * @brief Max delta time allowed for fixed update to avoid spiral of death

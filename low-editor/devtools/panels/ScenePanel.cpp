@@ -13,16 +13,13 @@
 #include "log/Log.h"
 
 namespace LowEngine::Panels {
-
     void DrawLog(size_t posX, size_t posY, size_t sizeX, size_t sizeY, int resetLayoutFrames) {
         static size_t lastLogSize = 0;
 
         const ImGuiCond layoutCond = (resetLayoutFrames > 0) ? ImGuiCond_Always : ImGuiCond_FirstUseEver;
         ImGui::SetNextWindowPos(ImVec2(posX, posY), layoutCond);
         ImGui::SetNextWindowSize(ImVec2(sizeX, sizeY), layoutCond);
-        if (resetLayoutFrames > 0) {
-            ImGui::SetNextWindowDockID(0, ImGuiCond_Always);
-        }
+        if (resetLayoutFrames > 0) { ImGui::SetNextWindowDockID(0, ImGuiCond_Always); }
 
         ImGui::Begin("Log###Log");
 
@@ -62,11 +59,8 @@ namespace LowEngine::Panels {
         bool isCurrentSceneTemporary = game.Scenes.GetCurrentScene()->IsTemporary;
 
         ImGui::Begin("Toolbar", nullptr,
-                     ImGuiWindowFlags_NoTitleBar |
-                     ImGuiWindowFlags_NoResize |
-                     ImGuiWindowFlags_NoMove |
-                     ImGuiWindowFlags_NoScrollbar |
-                     ImGuiWindowFlags_NoSavedSettings);
+                     ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+                     ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoSavedSettings);
 
         if (isCurrentSceneTemporary) ImGui::BeginDisabled();
         if (ImGui::ImageButton("##Play", EditorAssets::PlayTexture()->getNativeHandle(), ImVec2{buttonSize, buttonSize},
@@ -76,7 +70,8 @@ namespace LowEngine::Panels {
             if (tempSceneIndex != Config::INVALID_ID) {
                 game.Scenes.SelectScene(tempSceneIndex);
                 game.Scenes.GetCurrentScene()->IsPaused = false;
-            } else { _log->error("Failed to create temporary scene"); }
+            }
+            else { _log->error("Failed to create temporary scene"); }
         }
         if (isCurrentSceneTemporary) ImGui::EndDisabled();
 
@@ -87,8 +82,7 @@ namespace LowEngine::Panels {
                           : ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
         if (!isCurrentSceneTemporary) ImGui::BeginDisabled();
         if (ImGui::ImageButton("##Pause", EditorAssets::PauseTexture()->getNativeHandle(),
-                               ImVec2{buttonSize, buttonSize}, uv0, uv1,
-                               ImVec4(0, 0, 0, 0), tint)) {
+                               ImVec2{buttonSize, buttonSize}, uv0, uv1, ImVec4(0, 0, 0, 0), tint)) {
             game.Scenes.GetCurrentScene()->IsPaused = !game.Scenes.GetCurrentScene()->IsPaused;
         }
 
@@ -104,14 +98,12 @@ namespace LowEngine::Panels {
         ImGui::End();
     }
 
-    void DrawWorldOutliner(Scene* scene, int posX, int posY, int width, int height,
-                           size_t& selectedEntityId, int resetLayoutFrames) {
+    void DrawWorldOutliner(Scene* scene, int posX, int posY, int width, int height, size_t& selectedEntityId,
+                           int resetLayoutFrames) {
         const ImGuiCond layoutCond = (resetLayoutFrames > 0) ? ImGuiCond_Always : ImGuiCond_FirstUseEver;
         ImGui::SetNextWindowPos(ImVec2(posX, posY), layoutCond);
         ImGui::SetNextWindowSize(ImVec2(width, height), layoutCond);
-        if (resetLayoutFrames > 0) {
-            ImGui::SetNextWindowDockID(0, ImGuiCond_Always);
-        }
+        if (resetLayoutFrames > 0) { ImGui::SetNextWindowDockID(0, ImGuiCond_Always); }
 
         const std::string windowTitle = std::format("Scene: '{}'###WorldOutliner", scene->Name);
         ImGui::Begin(windowTitle.c_str());
@@ -169,15 +161,12 @@ namespace LowEngine::Panels {
         ImGui::End();
     }
 
-    void DrawProperties(Scene* scene, int posX, int posY, int width, int height,
-                        size_t& selectedEntityId, int resetLayoutFrames,
-                        const std::vector<ComponentEditorBinding>& bindings) {
+    void DrawProperties(Scene* scene, int posX, int posY, int width, int height, size_t& selectedEntityId,
+                        int resetLayoutFrames, const std::vector<ComponentEditorBinding>& bindings) {
         const ImGuiCond layoutCond = (resetLayoutFrames > 0) ? ImGuiCond_Always : ImGuiCond_FirstUseEver;
         ImGui::SetNextWindowPos(ImVec2(posX, posY), layoutCond);
         ImGui::SetNextWindowSize(ImVec2(width, height), layoutCond);
-        if (resetLayoutFrames > 0) {
-            ImGui::SetNextWindowDockID(0, ImGuiCond_Always);
-        }
+        if (resetLayoutFrames > 0) { ImGui::SetNextWindowDockID(0, ImGuiCond_Always); }
 
         if (selectedEntityId != static_cast<size_t>(-1)) {
             auto entity = scene->GetEntity(selectedEntityId);
@@ -196,9 +185,7 @@ namespace LowEngine::Panels {
             if (ImGui::Button("(+) Add Component", ImVec2(width - 15, 20))) { ImGui::OpenPopup("Add component"); }
 
             for (auto& binding : bindings) {
-                if (entity->HasComponent(binding.ComponentType)) {
-                    binding.DrawEditor(scene, selectedEntityId);
-                }
+                if (entity->HasComponent(binding.ComponentType)) { binding.DrawEditor(scene, selectedEntityId); }
             }
 
             if (ImGui::BeginPopup("Add component")) {
@@ -210,7 +197,8 @@ namespace LowEngine::Panels {
                 }
                 ImGui::EndPopup();
             }
-        } else { ImGui::Begin("Properties###Properties"); }
+        }
+        else { ImGui::Begin("Properties###Properties"); }
 
         ImGui::End();
     }
@@ -224,9 +212,7 @@ namespace LowEngine::Panels {
             static sf::Vector2i prevMousePos;
             sf::Vector2i mousePos = sf::Mouse::getPosition(game.Window);
 
-            if (tertiary->Started) {
-                prevMousePos = mousePos;
-            }
+            if (tertiary->Started) { prevMousePos = mousePos; }
 
             sf::Vector2i mousePosDelta = mousePos - prevMousePos;
             transform->Position.x -= mousePosDelta.x;
@@ -248,5 +234,4 @@ namespace LowEngine::Panels {
             camera->ZoomFactor += 0.1;
         }
     }
-
 }

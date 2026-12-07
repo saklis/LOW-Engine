@@ -5,7 +5,6 @@
 #include "NavigationCell.h"
 
 namespace LowEngine::Terrain::Navigation {
-
     /**
      * @brief Comparator for NavigationCell pointers based on TotalEstimatedCost.
      */
@@ -28,8 +27,7 @@ namespace LowEngine::Terrain::Navigation {
          * @param navGrid Navigation grid containing cells for pathfinding.
          */
         AStar(std::vector<NavigationCell>* navGrid, size_t width, size_t height)
-                    : _navGrid(navGrid), _width(width), _height(height) {
-        }
+            : _navGrid(navGrid), _width(width), _height(height) {}
 
         /**
          * @brief Find a path from start to end position on the navigation grid.
@@ -39,7 +37,8 @@ namespace LowEngine::Terrain::Navigation {
          * @param movementType Type of movement (walk, swim, fly).
          * @return A vector of NavigationCell representing the path from start to end. Returns empty vector if path is not found.
          */
-        [[nodiscard]] std::vector<NavigationCell> FindPath(const sf::Vector2u& start, const sf::Vector2u& end, MovementType movementType) const;
+        [[nodiscard]] std::vector<NavigationCell> FindPath(const sf::Vector2u& start, const sf::Vector2u& end,
+                                                           MovementType movementType) const;
 
     protected:
         /**
@@ -65,7 +64,10 @@ namespace LowEngine::Terrain::Navigation {
          * @param movementType Type of movement (walk, swim, fly).
          * @return A vector of pointers to neighboring NavigationCell objects.
          */
-        [[nodiscard]] static std::vector<NavigationCell*> GetNeighbors(NavigationCell* node, std::vector<NavigationCell>* navGrid, size_t width, size_t height, MovementType movementType);
+        [[nodiscard]] static std::vector<NavigationCell*> GetNeighbors(NavigationCell* node,
+                                                                       std::vector<NavigationCell>* navGrid,
+                                                                       size_t width, size_t height,
+                                                                       MovementType movementType);
 
         /**
          * @brief Calculate the heuristic cost between two navigation cells.

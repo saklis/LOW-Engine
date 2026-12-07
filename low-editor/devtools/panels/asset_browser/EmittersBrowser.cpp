@@ -16,14 +16,12 @@
 #include "log/Log.h"
 
 namespace LowEngine::Panels {
-
     // Thumbnail cache: emitter alias -> loaded sf::Texture (nullptr = no thumbnail on disk)
     static std::unordered_map<std::string, sf::Texture*> _thumbnailCache;
 
     static sf::Texture* GetThumbnail(const std::string& alias) {
         auto it = _thumbnailCache.find(alias);
-        if (it != _thumbnailCache.end())
-            return it->second;
+        if (it != _thumbnailCache.end()) return it->second;
 
         const auto& emitter = Assets::GetEmitter(alias);
         std::filesystem::path thumbPath = emitter.Path;
@@ -52,18 +50,16 @@ namespace LowEngine::Panels {
     }
 
     static void ShowCreateEmitterDialog(Game& game, bool& isOpen) {
-        static char aliasBuffer[255]       = "";
+        static char aliasBuffer[255] = "";
         static std::string selectedTexture = "";
-        static std::string createError     = "";
+        static std::string createError = "";
 
         ImVec2 center = ImGui::GetMainViewport()->GetCenter();
         ImVec2 dialogSize{500.0f, 220.0f};
-        ImGui::SetNextWindowPos(ImVec2(center.x - dialogSize.x / 2, center.y - dialogSize.y / 2),
-                                ImGuiCond_Appearing);
+        ImGui::SetNextWindowPos(ImVec2(center.x - dialogSize.x / 2, center.y - dialogSize.y / 2), ImGuiCond_Appearing);
         ImGui::SetNextWindowSize(dialogSize, ImGuiCond_Appearing);
 
-        if (ImGui::Begin("Create Emitter", &isOpen,
-                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize)) {
+        if (ImGui::Begin("Create Emitter", &isOpen, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize)) {
             ImGui::Text("Alias:");
             ImGui::SameLine();
             ImGui::SetNextItemWidth(350.0f);
@@ -78,20 +74,17 @@ namespace LowEngine::Panels {
                 std::ranges::sort(textureAliases);
                 for (const auto& texAlias : textureAliases) {
                     if (texAlias == Config::DEFAULT_TEXTURE_ALIAS) continue;
-                    if (ImGui::Selectable(texAlias.c_str(), selectedTexture == texAlias))
-                        selectedTexture = texAlias;
+                    if (ImGui::Selectable(texAlias.c_str(), selectedTexture == texAlias)) selectedTexture = texAlias;
                 }
                 ImGui::EndCombo();
             }
 
             ImGui::Separator();
 
-            if (!createError.empty())
-                ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s", createError.c_str());
+            if (!createError.empty()) ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s", createError.c_str());
 
-            const bool canCreate = std::strlen(aliasBuffer) > 0
-                                && !selectedTexture.empty()
-                                && !Assets::EmitterExists(aliasBuffer);
+            const bool canCreate = std::strlen(aliasBuffer) > 0 && !selectedTexture.empty() && !Assets::EmitterExists(
+                aliasBuffer);
 
             ImGui::BeginDisabled(!canCreate);
             if (ImGui::Button("Create", ImVec2(230.0f, 0.0f))) {
@@ -101,22 +94,20 @@ namespace LowEngine::Panels {
                 if (Assets::SaveEmitter(emitter, game.ProjectDirectory, aliasBuffer)) {
                     if (Assets::LoadEmitter(aliasBuffer, emitter.Path.string()) != Config::INVALID_ID) {
                         _log->info("Emitter '{}' created.", aliasBuffer);
-                        aliasBuffer[0]  = '\0';
+                        aliasBuffer[0] = '\0';
                         selectedTexture = "";
                         createError.clear();
                         isOpen = false;
-                    } else {
-                        createError = "Failed to load emitter after saving.";
                     }
-                } else {
-                    createError = "Failed to save emitter to disk.";
+                    else { createError = "Failed to load emitter after saving."; }
                 }
+                else { createError = "Failed to save emitter to disk."; }
             }
             ImGui::EndDisabled();
 
             ImGui::SameLine();
             if (ImGui::Button("Cancel", ImVec2(230.0f, 0.0f))) {
-                aliasBuffer[0]  = '\0';
+                aliasBuffer[0] = '\0';
                 selectedTexture = "";
                 createError.clear();
                 isOpen = false;
@@ -135,21 +126,20 @@ namespace LowEngine::Panels {
         static ECS::ParticleComponent* previewParticle = nullptr;
         static std::string lastAlias;
 
-        const ImVec2 editorSize      { 1200.0f, 800.0f };
-        const ImVec2 previewRTSize   {  512.0f, 512.0f };
-        const ImVec2 previewAreaSize {  760.0f, 760.0f };
-        const float  propertiesWidth {  400.0f };
+        const ImVec2 editorSize{1200.0f, 800.0f};
+        const ImVec2 previewRTSize{512.0f, 512.0f};
+        const ImVec2 previewAreaSize{760.0f, 760.0f};
+        const float propertiesWidth{400.0f};
 
         // Re-init preview when alias changes
         if (alias != lastAlias) {
             lastAlias = alias;
-            if (!previewRT.resize({ static_cast<unsigned>(previewRTSize.x),
-                                    static_cast<unsigned>(previewRTSize.y) }))
+            if (!previewRT.resize({static_cast<unsigned>(previewRTSize.x), static_cast<unsigned>(previewRTSize.y)}))
                 _log->error("EmitterEditor: failed to resize preview render texture.");
             delete previewParticle;
             previewParticle = new ECS::ParticleComponent(nullptr);
             previewParticle->EmitterId = Assets::GetEmitterId(alias);
-            previewParticle->SetPositionOverride({ previewRTSize.x * 0.5f, previewRTSize.y * 0.5f });
+            previewParticle->SetPositionOverride({previewRTSize.x * 0.5f, previewRTSize.y * 0.5f});
             previewParticle->Play();
         }
 
@@ -162,8 +152,7 @@ namespace LowEngine::Panels {
         }
 
         ImVec2 center = ImGui::GetMainViewport()->GetCenter();
-        ImGui::SetNextWindowPos({ center.x - editorSize.x * 0.5f, center.y - editorSize.y * 0.5f },
-                                ImGuiCond_Appearing);
+        ImGui::SetNextWindowPos({center.x - editorSize.x * 0.5f, center.y - editorSize.y * 0.5f}, ImGuiCond_Appearing);
         ImGui::SetNextWindowSize(editorSize, ImGuiCond_Appearing);
 
         if (!ImGui::Begin("Emitter Editor", &isOpen, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize)) {
@@ -181,26 +170,17 @@ namespace LowEngine::Panels {
         const float padY = (previewAreaSize.y - previewRTSize.y) * 0.5f - 30.0f; // leave room for buttons
         ImGui::Dummy(ImVec2(0.0f, padY));
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + padX);
-        ImGui::Image(previewRT.getTexture().getNativeHandle(), previewRTSize,
-                     ImVec2(0.0f, 1.0f), ImVec2(1.0f, 0.0f));
+        ImGui::Image(previewRT.getTexture().getNativeHandle(), previewRTSize, ImVec2(0.0f, 1.0f), ImVec2(1.0f, 0.0f));
 
         ImGui::Dummy(ImVec2(0.0f, 8.0f));
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + padX);
-        if (ImGui::Button("Play",  ImVec2(118.0f, 0.0f))) {
-            if (previewParticle) previewParticle->Play();
-        }
+        if (ImGui::Button("Play", ImVec2(118.0f, 0.0f))) { if (previewParticle) previewParticle->Play(); }
         ImGui::SameLine();
-        if (ImGui::Button("Stop",  ImVec2(118.0f, 0.0f))) {
-            if (previewParticle) previewParticle->Stop();
-        }
+        if (ImGui::Button("Stop", ImVec2(118.0f, 0.0f))) { if (previewParticle) previewParticle->Stop(); }
         ImGui::SameLine();
-        if (ImGui::Button("Burst", ImVec2(118.0f, 0.0f))) {
-            if (previewParticle) previewParticle->Burst();
-        }
+        if (ImGui::Button("Burst", ImVec2(118.0f, 0.0f))) { if (previewParticle) previewParticle->Burst(); }
         ImGui::SameLine();
-        if (ImGui::Button("Clear", ImVec2(118.0f, 0.0f))) {
-            if (previewParticle) previewParticle->Clear();
-        }
+        if (ImGui::Button("Clear", ImVec2(118.0f, 0.0f))) { if (previewParticle) previewParticle->Clear(); }
 
         ImGui::Dummy(ImVec2(0.0f, 4.0f));
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + padX);
@@ -210,9 +190,8 @@ namespace LowEngine::Panels {
             if (previewRT.getTexture().copyToImage().saveToFile(thumbPath.string())) {
                 InvalidateEmitterThumbnail(alias);
                 _log->info("Thumbnail saved to '{}'", thumbPath.string());
-            } else {
-                _log->error("Failed to save thumbnail to '{}'", thumbPath.string());
             }
+            else { _log->error("Failed to save thumbnail to '{}'", thumbPath.string()); }
         }
 
         ImGui::EndChild();
@@ -220,8 +199,8 @@ namespace LowEngine::Panels {
         ImGui::SameLine();
 
         // --- Right: properties ---
-        ImGui::BeginChild("EmitterProperties", ImVec2(propertiesWidth, 0.0f),
-                          ImGuiChildFlags_None, ImGuiWindowFlags_HorizontalScrollbar);
+        ImGui::BeginChild("EmitterProperties", ImVec2(propertiesWidth, 0.0f), ImGuiChildFlags_None,
+                          ImGuiWindowFlags_HorizontalScrollbar);
 
         ImGui::Text("Emitter: %s", alias.c_str());
         ImGui::Separator();
@@ -246,7 +225,7 @@ namespace LowEngine::Panels {
         }
 
         {
-            const char* modeNames[] = { "Full Texture", "Sprite Sheet Frame", "Animation Clip" };
+            const char* modeNames[] = {"Full Texture", "Sprite Sheet Frame", "Animation Clip"};
             int modeInt = static_cast<int>(emitter.Mode);
             if (ImGui::Combo("Mode", &modeInt, modeNames, 3)) {
                 emitter.Mode = static_cast<Particles::Emitter::SpriteMode>(modeInt);
@@ -256,8 +235,8 @@ namespace LowEngine::Panels {
 
         if (emitter.Mode == Particles::Emitter::SpriteMode::SpriteSheetFrame) {
             int frameIdx = static_cast<int>(emitter.FrameIndex);
-            if (ImGui::DragInt("Frame Index", &frameIdx, 1.0f, 0, 9999))
-                emitter.FrameIndex = static_cast<std::size_t>(std::max(0, frameIdx));
+            if (ImGui::DragInt("Frame Index", &frameIdx, 1.0f, 0, 9999)) emitter.FrameIndex = static_cast<std::size_t>(
+                std::max(0, frameIdx));
         }
 
         if (emitter.Mode == Particles::Emitter::SpriteMode::AnimationClip) {
@@ -275,18 +254,17 @@ namespace LowEngine::Panels {
                     }
                     ImGui::EndCombo();
                 }
-            } else {
-                ImGui::TextDisabled("No sprite sheet on selected texture.");
             }
+            else { ImGui::TextDisabled("No sprite sheet on selected texture."); }
         }
 
         // Spawn
         ImGui::SeparatorText("Spawn");
-        ImGui::DragFloat("Emission Rate",  &emitter.EmissionRate,  0.5f,  0.0f, 10000.0f, "%.1f /s");
+        ImGui::DragFloat("Emission Rate", &emitter.EmissionRate, 0.5f, 0.0f, 10000.0f, "%.1f /s");
         {
             int burst = static_cast<int>(emitter.BurstCount);
-            if (ImGui::DragInt("Burst Count", &burst, 1.0f, 0, 10000))
-                emitter.BurstCount = static_cast<std::size_t>(std::max(0, burst));
+            if (ImGui::DragInt("Burst Count", &burst, 1.0f, 0, 10000)) emitter.BurstCount = static_cast<std::size_t>(
+                std::max(0, burst));
         }
         {
             int maxP = static_cast<int>(emitter.MaxParticles);
@@ -305,10 +283,10 @@ namespace LowEngine::Panels {
 
         // Velocity
         ImGui::SeparatorText("Velocity");
-        ImGui::DragFloat("Speed Min",    &emitter.SpeedMin,    1.0f,    0.0f, 100000.0f, "%.1f px/s");
-        ImGui::DragFloat("Speed Max",    &emitter.SpeedMax,    1.0f,    0.0f, 100000.0f, "%.1f px/s");
-        ImGui::DragFloat("Spread Angle", &emitter.SpreadAngle, 1.0f,    0.0f, 360.0f,    "%.1f deg");
-        ImGui::DragFloat2("Direction",   &emitter.Direction.x, 0.01f, -1.0f, 1.0f);
+        ImGui::DragFloat("Speed Min", &emitter.SpeedMin, 1.0f, 0.0f, 100000.0f, "%.1f px/s");
+        ImGui::DragFloat("Speed Max", &emitter.SpeedMax, 1.0f, 0.0f, 100000.0f, "%.1f px/s");
+        ImGui::DragFloat("Spread Angle", &emitter.SpreadAngle, 1.0f, 0.0f, 360.0f, "%.1f deg");
+        ImGui::DragFloat2("Direction", &emitter.Direction.x, 0.01f, -1.0f, 1.0f);
 
         // Rotation
         ImGui::SeparatorText("Rotation");
@@ -318,8 +296,10 @@ namespace LowEngine::Panels {
         // Visuals
         ImGui::SeparatorText("Visuals");
         {
-            float cs[4] = { emitter.ColorStart.r / 255.0f, emitter.ColorStart.g / 255.0f,
-                            emitter.ColorStart.b / 255.0f, emitter.ColorStart.a / 255.0f };
+            float cs[4] = {
+                emitter.ColorStart.r / 255.0f, emitter.ColorStart.g / 255.0f, emitter.ColorStart.b / 255.0f,
+                emitter.ColorStart.a / 255.0f
+            };
             if (ImGui::ColorEdit4("Color Start", cs)) {
                 emitter.ColorStart.r = static_cast<uint8_t>(cs[0] * 255);
                 emitter.ColorStart.g = static_cast<uint8_t>(cs[1] * 255);
@@ -328,8 +308,10 @@ namespace LowEngine::Panels {
             }
         }
         {
-            float ce[4] = { emitter.ColorEnd.r / 255.0f, emitter.ColorEnd.g / 255.0f,
-                            emitter.ColorEnd.b / 255.0f, emitter.ColorEnd.a / 255.0f };
+            float ce[4] = {
+                emitter.ColorEnd.r / 255.0f, emitter.ColorEnd.g / 255.0f, emitter.ColorEnd.b / 255.0f,
+                emitter.ColorEnd.a / 255.0f
+            };
             if (ImGui::ColorEdit4("Color End", ce)) {
                 emitter.ColorEnd.r = static_cast<uint8_t>(ce[0] * 255);
                 emitter.ColorEnd.g = static_cast<uint8_t>(ce[1] * 255);
@@ -338,7 +320,7 @@ namespace LowEngine::Panels {
             }
         }
         ImGui::DragFloat("Scale Start", &emitter.ScaleStart, 0.01f, 0.0f, 100.0f);
-        ImGui::DragFloat("Scale End",   &emitter.ScaleEnd,   0.01f, 0.0f, 100.0f);
+        ImGui::DragFloat("Scale End", &emitter.ScaleEnd, 0.01f, 0.0f, 100.0f);
 
         // Physics
         ImGui::SeparatorText("Physics");
@@ -353,12 +335,10 @@ namespace LowEngine::Panels {
 
         if (ImGui::Button("Save", ImVec2(propertiesWidth * 0.5f - 4.0f, 0.0f))) {
             const std::string fileName = emitter.Path.stem().string();
-            if (Assets::SaveEmitter(emitter, game.ProjectDirectory, fileName))
-                _log->info("Emitter '{}' saved.", alias);
+            if (Assets::SaveEmitter(emitter, game.ProjectDirectory, fileName)) _log->info("Emitter '{}' saved.", alias);
         }
         ImGui::SameLine();
-        if (ImGui::Button("Delete", ImVec2(propertiesWidth * 0.5f - 4.0f, 0.0f)))
-            ImGui::OpenPopup("Delete Emitter?");
+        if (ImGui::Button("Delete", ImVec2(propertiesWidth * 0.5f - 4.0f, 0.0f))) ImGui::OpenPopup("Delete Emitter?");
 
         if (ImGui::BeginPopupModal("Delete Emitter?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::Text("Delete emitter '%s'?", alias.c_str());
@@ -382,8 +362,7 @@ namespace LowEngine::Panels {
                 isOpen = false;
             }
             ImGui::SameLine();
-            if (ImGui::Button("Cancel", ImVec2(180.0f, 0.0f)))
-                ImGui::CloseCurrentPopup();
+            if (ImGui::Button("Cancel", ImVec2(180.0f, 0.0f))) ImGui::CloseCurrentPopup();
 
             ImGui::EndPopup();
         }
@@ -398,16 +377,15 @@ namespace LowEngine::Panels {
 
     void DisplayEmitterBrowser(Game& game, ImVec2 size) {
         static std::string selectedEmitterAlias;
-        static bool showEmitterEditor        = false;
-        static bool showCreateEmitterDialog  = false;
+        static bool showEmitterEditor = false;
+        static bool showCreateEmitterDialog = false;
 
-        const int columnsCount  = 8;
+        const int columnsCount = 8;
         const int thumbnailSize = 124;
 
         ImGui::BeginChild("EmitterBrowser", size);
 
-        if (ImGui::Button("Create Emitter"))
-            showCreateEmitterDialog = true;
+        if (ImGui::Button("Create Emitter")) showCreateEmitterDialog = true;
 
         auto aliases = Assets::GetEmitterAliases();
         std::ranges::sort(aliases);
@@ -417,11 +395,10 @@ namespace LowEngine::Panels {
         for (const auto& alias : aliases) {
             sf::Texture* thumb = GetThumbnail(alias);
             unsigned int nativeHandle = thumb
-                ? thumb->getNativeHandle()
-                : EditorAssets::ParticleIconTexture()->getNativeHandle();
+                                            ? thumb->getNativeHandle()
+                                            : EditorAssets::ParticleIconTexture()->getNativeHandle();
 
-            if (ImGui::ImageButton(alias.c_str(), nativeHandle,
-                                   ImVec2(thumbnailSize, thumbnailSize),
+            if (ImGui::ImageButton(alias.c_str(), nativeHandle, ImVec2(thumbnailSize, thumbnailSize),
                                    ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f))) {
                 selectedEmitterAlias = alias;
                 showEmitterEditor = true;
@@ -434,11 +411,9 @@ namespace LowEngine::Panels {
         ImGui::Columns(1);
         ImGui::EndChild();
 
-        if (showCreateEmitterDialog)
-            ShowCreateEmitterDialog(game, showCreateEmitterDialog);
+        if (showCreateEmitterDialog) ShowCreateEmitterDialog(game, showCreateEmitterDialog);
 
-        if (showEmitterEditor && !selectedEmitterAlias.empty())
-            ShowEmitterEditor(game, selectedEmitterAlias, showEmitterEditor);
+        if (showEmitterEditor && !selectedEmitterAlias.empty()) ShowEmitterEditor(
+            game, selectedEmitterAlias, showEmitterEditor);
     }
-
 }

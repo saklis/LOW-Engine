@@ -14,7 +14,6 @@
 #include "log/Log.h"
 
 namespace LowEngine::Panels {
-
     void DisplayMusicBrowser(Game& game, ImVec2 size) {
         int columnsCount = 6;
         int thumbnailSize = 100;
@@ -39,7 +38,7 @@ namespace LowEngine::Panels {
         if (ImGuiFileDialog::Instance()->Display("SelectMusicToAdd")) {
             if (ImGuiFileDialog::Instance()->IsOk()) {
                 newMusicFile = std::filesystem::path(ImGuiFileDialog::Instance()->GetCurrentPath()) /
-                               std::filesystem::path(ImGuiFileDialog::Instance()->GetCurrentFileName());
+                    std::filesystem::path(ImGuiFileDialog::Instance()->GetCurrentFileName());
                 showAddNewMusicDialog = true;
             }
             ImGuiFileDialog::Instance()->Close();
@@ -64,12 +63,9 @@ namespace LowEngine::Panels {
 
             for (auto alias : aliases) {
                 if (ImGui::ImageButton(alias.c_str(), EditorAssets::MusicIconTexture()->getNativeHandle(),
-                                       ImVec2(thumbnailSize, thumbnailSize), ImVec2(0.0f, 0.0f),
-                                       ImVec2(1.0f, 1.0f))) {
+                                       ImVec2(thumbnailSize, thumbnailSize), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f))) {
                     game.Music.AddMusicToQueue(alias);
-                    if (!game.Music.IsMusicPlaying()) {
-                        game.Music.PlayNextQueued();
-                    }
+                    if (!game.Music.IsMusicPlaying()) { game.Music.PlayNextQueued(); }
                 }
                 ImGui::TextWrapped("%s", alias.c_str());
                 ImGui::NextColumn();
@@ -94,16 +90,12 @@ namespace LowEngine::Panels {
 
                 if (!isPaused) ImGui::BeginDisabled();
                 if (ImGui::ImageButton("playButton", EditorAssets::PlayTexture()->getNativeHandle(),
-                                       ImVec2(40.0f, 40.0f))) {
-                    music.play();
-                }
+                                       ImVec2(40.0f, 40.0f))) { music.play(); }
                 if (!isPaused) ImGui::EndDisabled();
                 ImGui::SameLine();
                 if (isPaused) ImGui::BeginDisabled();
                 if (ImGui::ImageButton("pauseButton", EditorAssets::PauseTexture()->getNativeHandle(),
-                                       ImVec2(40.0f, 40.0f))) {
-                    music.pause();
-                }
+                                       ImVec2(40.0f, 40.0f))) { music.pause(); }
                 if (isPaused) ImGui::EndDisabled();
                 ImGui::SameLine();
                 if (ImGui::ImageButton("stopButton", EditorAssets::StopTexture()->getNativeHandle(),
@@ -114,19 +106,13 @@ namespace LowEngine::Panels {
                 ImGui::SameLine();
                 if (queue.empty()) ImGui::BeginDisabled();
                 if (ImGui::ImageButton("nextButton", EditorAssets::NextTexture()->getNativeHandle(),
-                                       ImVec2(40.0f, 40.0f))) {
-                    game.Music.PlayNextQueued();
-                }
+                                       ImVec2(40.0f, 40.0f))) { game.Music.PlayNextQueued(); }
                 if (queue.empty()) ImGui::EndDisabled();
                 ImGui::SameLine();
-                ImVec4 tint = isLooping
-                                  ? ImVec4(1.0f, 0.3f, 0.3f, 1.0f)
-                                  : ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+                ImVec4 tint = isLooping ? ImVec4(1.0f, 0.3f, 0.3f, 1.0f) : ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
                 if (ImGui::ImageButton("loopButton", EditorAssets::LoopTexture()->getNativeHandle(),
                                        ImVec2(40.0f, 40.0f), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f),
-                                       ImVec4(0.0f, 0.0f, 0.0f, 0.0f), tint)) {
-                    music.setLooping(!isLooping);
-                }
+                                       ImVec4(0.0f, 0.0f, 0.0f, 0.0f), tint)) { music.setLooping(!isLooping); }
                 float currentSeek = music.getPlayingOffset().asSeconds();
                 ImGui::SetNextItemWidth(400.0f);
                 if (ImGui::SliderFloat("##MusicSeekerSlider", &currentSeek, 0, music.getDuration().asSeconds())) {
@@ -140,21 +126,16 @@ namespace LowEngine::Panels {
                 for (size_t index = 0; index < queue.size(); index++) {
                     auto& queueAlias = queue[index];
                     ImGui::PushID(("remove_" + queueAlias + std::to_string(index)).c_str());
-                    if (ImGui::Button("-", ImVec2(20.0f, 20.0f))) {
-                        game.Music.RemoveMusicFromQueue(index);
-                    }
+                    if (ImGui::Button("-", ImVec2(20.0f, 20.0f))) { game.Music.RemoveMusicFromQueue(index); }
                     ImGui::PopID();
                     ImGui::SameLine();
                     ImGui::PushID(("select_" + queueAlias + std::to_string(index)).c_str());
                     bool isSelected = queueAlias == game.Music.GetCurrentMusicAlias();
-                    if (ImGui::Selectable(queueAlias.c_str(), isSelected)) {
-                        game.Music.PlayMusic(queueAlias);
-                    }
+                    if (ImGui::Selectable(queueAlias.c_str(), isSelected)) { game.Music.PlayMusic(queueAlias); }
                     ImGui::PopID();
                 }
-            } else {
-                ImGui::Text("No music is currently playing.");
             }
+            else { ImGui::Text("No music is currently playing."); }
             ImGui::EndChild();
 
             ImGui::EndTable();
@@ -166,8 +147,7 @@ namespace LowEngine::Panels {
             ImVec2 addNewMusicDialogCenter = ImGui::GetMainViewport()->GetCenter();
             auto addMusicDialogSize = ImVec2(750, 250);
             ImGui::SetNextWindowPos(ImVec2(addNewMusicDialogCenter.x - addMusicSize.x / 2,
-                                           addNewMusicDialogCenter.y - addMusicSize.y / 2),
-                                    ImGuiCond_Appearing);
+                                           addNewMusicDialogCenter.y - addMusicSize.y / 2), ImGuiCond_Appearing);
             ImGui::SetNextWindowSize(ImVec2(addMusicDialogSize.x, addMusicDialogSize.y), ImGuiCond_Appearing);
             if (ImGui::Begin("Add New Music", &showAddNewMusicDialog,
                              ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize)) {
@@ -180,17 +160,16 @@ namespace LowEngine::Panels {
 
                 if (std::strlen(aliasBuffer) == 0) {
                     ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Alias cannot be empty!");
-                } else if (Assets::MusicExists(aliasBuffer)) {
-                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Music with this alias already exists!");
-                } else {
-                    ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), "Alias is valid.");
                 }
+                else if (Assets::MusicExists(aliasBuffer)) {
+                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Music with this alias already exists!");
+                }
+                else { ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), "Alias is valid."); }
 
                 if (ImGui::Button("Add Music")) {
                     std::filesystem::path targetPath = std::filesystem::path(game.ProjectDirectory) /
-                                                       std::filesystem::path(Config::ASSETS_FOLDER_NAME) /
-                                                       std::filesystem::path(Config::MUSIC_FOLDER_NAME) /
-                                                       newMusicFile.filename();
+                        std::filesystem::path(Config::ASSETS_FOLDER_NAME) / std::filesystem::path(
+                            Config::MUSIC_FOLDER_NAME) / newMusicFile.filename();
                     std::filesystem::create_directories(targetPath.parent_path());
                     if (std::filesystem::exists(targetPath)) {
                         std::filesystem::remove(targetPath);
@@ -215,5 +194,4 @@ namespace LowEngine::Panels {
             }
         }
     }
-
 }

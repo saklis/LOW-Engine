@@ -1,16 +1,12 @@
 #include "Action.h"
 
 namespace LowEngine {
-    Mouse* EditorAction::Action(LowEngine::MouseAction action) {
-        return &GetInstance()->_mouseActions.at(action);
-    }
+    Mouse* EditorAction::Action(LowEngine::MouseAction action) { return &GetInstance()->_mouseActions.at(action); }
 
-    Mouse* EditorAction::Action(MouseScrollAction action) {
-        return &GetInstance()->_mouseScrollActions.at(action);
-    }
+    Mouse* EditorAction::Action(MouseScrollAction action) { return &GetInstance()->_mouseScrollActions.at(action); }
 
     void EditorAction::ClearActions() {
-        for (auto& mouseAction: GetInstance()->_mouseActions) {
+        for (auto& mouseAction : GetInstance()->_mouseActions) {
             mouseAction.second.Started = false;
             mouseAction.second.Stopped = false;
         }

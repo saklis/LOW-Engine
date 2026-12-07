@@ -7,15 +7,9 @@
 #include "ecs/components/SoundComponent.h"
 
 namespace LowEngine::Editors {
+    void AddSoundComponent(Scene* scene, std::size_t entityId) { scene->AddComponent<ECS::SoundComponent>(entityId); }
 
-
-    void AddSoundComponent(Scene* scene, std::size_t entityId)
-    {
-        scene->AddComponent<ECS::SoundComponent>(entityId);
-    }
-
-    void DrawSoundEditor(Scene* scene, std::size_t entityId)
-    {
+    void DrawSoundEditor(Scene* scene, std::size_t entityId) {
         auto sc = scene->GetComponent<ECS::SoundComponent>(entityId);
         if (sc == nullptr) return;
 
@@ -40,13 +34,9 @@ namespace LowEngine::Editors {
             ImGui::SameLine();
             ImGui::Text(soundAlias.c_str());
 
-            if (ImGui::Button("Play")) {
-                sc->Play();
-            }
+            if (ImGui::Button("Play")) { sc->Play(); }
             ImGui::SameLine();
-            if (ImGui::Button("Change Sound")) {
-                ImGui::OpenPopup("SelectSound");
-            }
+            if (ImGui::Button("Change Sound")) { ImGui::OpenPopup("SelectSound"); }
 
             Controls::SoundPickerPopup("SelectSound", sc);
         }
